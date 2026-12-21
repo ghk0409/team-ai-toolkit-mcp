@@ -31,7 +31,7 @@ claude mcp add team-toolkit -s user -- npx -y github:ghk0409/team-ai-toolkit-mcp
 - 처음 한 번은 내려받느라 몇십 초 걸릴 수 있어요.
 - 저장소가 비공개면 그 컴퓨터의 git이 저장소에 접근할 수 있어야 해요(SSH 키나 `gh auth login`).
 
-### 방법 2. 내려받아 붙이기 (업데이트가 확실해요)
+### 방법 2. 내려받아 붙이기
 
 ```bash
 git clone https://github.com/ghk0409/team-ai-toolkit-mcp.git ~/team-ai-toolkit-mcp
@@ -39,7 +39,7 @@ cd ~/team-ai-toolkit-mcp && npm install
 claude mcp add team-toolkit -s user -- node ~/team-ai-toolkit-mcp/server.mjs
 ```
 
-새 데이터가 올라오면 `cd ~/team-ai-toolkit-mcp && git pull`만 하면 돼요.
+데이터는 시작할 때마다 페이지 저장소에서 읽으니, `git pull`은 서버 코드가 바뀌었을 때만 하면 돼요.
 
 ### 연결 확인
 
@@ -81,39 +81,45 @@ args = ["-y", "github:ghk0409/team-ai-toolkit-mcp"]
 
 Cursor, Windsurf, VS Code 등 MCP를 지원하는 곳이면 같은 방식(명령 `npx`, 인수 `-y github:ghk0409/team-ai-toolkit-mcp`)으로 붙일 수 있어요. 각 도구의 MCP 설정 화면을 따라 하세요.
 
-## 데이터 갱신
+## 데이터는 한 곳에서: team-ai-toolkit
 
-서버는 `data/` 폴더의 파일 세 개를 읽어요. 툴킷 페이지가 쓰는 데이터와 같은 파일이에요.
+데이터의 기준은 페이지 저장소 [ghk0409/team-ai-toolkit](https://github.com/ghk0409/team-ai-toolkit)예요. 서버는 시작할 때마다 그 저장소 main 브랜치의 파일을 깃허브에서 직접 읽어요.
 
-| 파일 | 내용 | 원본 |
+| 파일 | 내용 | 읽는 곳 |
 |---|---|---|
-| `data/data.json` | 도구, 팀 기본 스택, 상황별 추천, 게시물 목록 | 페이지의 `data.json` 그대로 |
-| `data/atlas.json` | UI Pattern Atlas 패턴 630개 | 페이지의 `atlas.json` 그대로 |
-| `data/terms.json` | 툴킷 용어 사전 | 페이지 `app.js` 맨 위 용어 상수에서 뽑아 만듦 |
+| `data.json` | 도구, 팀 기본 스택, 상황별 추천, 게시물 목록 | team-ai-toolkit |
+| `atlas.json` | UI Pattern Atlas 패턴 630개 | team-ai-toolkit |
+| `terms.json` | 툴킷 용어 사전 | team-ai-toolkit에 이 파일이 생기면 거기서, 그전까지는 이 저장소의 `data/terms.json` |
 
-툴킷 페이지에 게시물이 추가되면 페이지 원본 폴더를 가리켜 동기화하고 올리면 돼요.
+**게시물을 추가할 때는 team-ai-toolkit만 갱신하면 돼요.** 페이지가 바뀌면 MCP도 다음 대화부터 같은 내용을 보여 줘요. 다시 설치할 필요도 없어요.
+
+파일마다 4초 안에 못 읽으면(인터넷이 없거나 깃허브가 느릴 때) 이 저장소의 `data/` 폴더에 든 기본 데이터를 대신 써요. 그래서 오프라인에서도 동작해요.
+
+### 기본 데이터를 가끔 맞춰 두기 (선택)
+
+`data/`는 오프라인일 때만 쓰는 예비 데이터라, 자주 맞출 필요는 없어요. 맞추고 싶을 때만:
 
 ```bash
-npm run sync -- /path/to/agent-toolkit   # data.json, atlas.json, app.js가 있는 폴더
+git clone --depth 1 https://github.com/ghk0409/team-ai-toolkit /tmp/team-ai-toolkit
+npm run sync -- /tmp/team-ai-toolkit    # data.json, atlas.json을 복사하고 app.js에서 용어를 뽑아 terms.json을 만들어요
 npm test                                 # 서버를 띄워 세 기능을 실제로 불러 봐요
-git add data && git commit -m "툴킷 데이터 갱신" && git push
+git add data && git commit -m "기본 데이터 맞추기" && git push
 ```
 
-### 재설치 없이 늘 최신 데이터 쓰기
-
-서버는 시작할 때 이 저장소의 최신 `data/`를 깃허브에서 먼저 읽어요(4초 안에 못 읽으면 설치된 데이터를 그대로 써요). 그래서 데이터만 바뀐 거라면 다시 설치하지 않아도 다음 대화부터 반영돼요.
+### 읽는 곳 바꾸기
 
 - 인터넷 없이 설치된 데이터만 쓰려면: `-e TOOLKIT_DATA_URL=off`
-- 다른 폴더의 데이터를 쓰려면: `-e TOOLKIT_DATA_DIR=/폴더/경로` (그 폴더에 위 세 파일이 있어야 해요)
+- 다른 저장소나 브랜치를 읽으려면: `-e TOOLKIT_DATA_URL=https://raw.githubusercontent.com/계정/저장소/브랜치`
+- 내 컴퓨터 폴더의 데이터를 쓰려면: `-e TOOLKIT_DATA_DIR=/폴더/경로` (그 폴더에 위 세 파일이 있어야 해요)
 
 ## 폴더 구조
 
 ```
 server.mjs              MCP 서버(stdio). 기능 3개
-lib/data.mjs            데이터 읽기 (깃허브 최신 data/ → TOOLKIT_DATA_DIR → 설치된 data/)
+lib/data.mjs            데이터 읽기 (team-ai-toolkit 최신 파일 → 못 읽으면 설치된 data/)
 lib/search.mjs          한국어·영어 검색(단어 + 두 글자 조각, 드문 말에 가중치)
-data/                   툴킷 데이터와 UI Pattern Atlas 라이선스
-scripts/sync-data.mjs   페이지 원본에서 data/ 만들기
+data/                   오프라인용 기본 데이터와 UI Pattern Atlas 라이선스
+scripts/sync-data.mjs   페이지 저장소에서 기본 데이터(data/) 맞추기
 scripts/smoke-test.mjs  서버를 띄워 기능을 실제로 불러 보는 시험
 ```
 
