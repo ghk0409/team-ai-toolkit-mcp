@@ -89,22 +89,25 @@ Cursor, Windsurf, VS Code 등 MCP를 지원하는 곳이면 같은 방식(명령
 |---|---|---|
 | `data.json` | 도구, 팀 기본 스택, 상황별 추천, 게시물 목록 | team-ai-toolkit |
 | `atlas.json` | UI Pattern Atlas 패턴 630개 | team-ai-toolkit |
-| `terms.json` | 툴킷 용어 사전 | team-ai-toolkit에 이 파일이 생기면 거기서, 그전까지는 이 저장소의 `data/terms.json` |
+| `terms.json` | 툴킷 용어 사전 | team-ai-toolkit |
 
 **게시물을 추가할 때는 team-ai-toolkit만 갱신하면 돼요.** 페이지가 바뀌면 MCP도 다음 대화부터 같은 내용을 보여 줘요. 다시 설치할 필요도 없어요.
 
 파일마다 4초 안에 못 읽으면(인터넷이 없거나 깃허브가 느릴 때) 이 저장소의 `data/` 폴더에 든 기본 데이터를 대신 써요. 그래서 오프라인에서도 동작해요.
 
-### 기본 데이터를 가끔 맞춰 두기 (선택)
+### 오프라인용 기본 데이터 맞추기
 
-`data/`는 오프라인일 때만 쓰는 예비 데이터라, 자주 맞출 필요는 없어요. 맞추고 싶을 때만:
+이 저장소의 `data/`는 team-ai-toolkit을 못 읽을 때만 쓰는 예비 사본이에요. 평소에는 안 맞춰도 MCP가 최신 내용을 보여 줘요. 오프라인에서도 최신에 가깝게 쓰고 싶을 때 이렇게 맞춰요.
 
 ```bash
-git clone --depth 1 https://github.com/ghk0409/team-ai-toolkit /tmp/team-ai-toolkit
-npm run sync -- /tmp/team-ai-toolkit    # data.json, atlas.json을 복사하고 app.js에서 용어를 뽑아 terms.json을 만들어요
-npm test                                 # 서버를 띄워 세 기능을 실제로 불러 봐요
+npm install
+npm run sync      # team-ai-toolkit main에서 data.json, atlas.json, terms.json을 받아 data/에 덮어써요
+npm test          # 서버를 띄워 세 기능을 실제로 불러 봐요
 git add data && git commit -m "기본 데이터 맞추기" && git push
 ```
+
+- 세 파일을 모두 받아 형식을 확인한 뒤에만 덮어써요. 하나라도 이상하면 아무것도 바꾸지 않아요.
+- 내려받은 team-ai-toolkit 폴더에서 복사하려면 `npm run sync -- /폴더/경로`.
 
 ### 읽는 곳 바꾸기
 
@@ -119,7 +122,7 @@ server.mjs              MCP 서버(stdio). 기능 3개
 lib/data.mjs            데이터 읽기 (team-ai-toolkit 최신 파일 → 못 읽으면 설치된 data/)
 lib/search.mjs          한국어·영어 검색(단어 + 두 글자 조각, 드문 말에 가중치)
 data/                   오프라인용 기본 데이터와 UI Pattern Atlas 라이선스
-scripts/sync-data.mjs   페이지 저장소에서 기본 데이터(data/) 맞추기
+scripts/sync-data.mjs   team-ai-toolkit에서 오프라인용 기본 데이터(data/) 맞추기
 scripts/smoke-test.mjs  서버를 띄워 기능을 실제로 불러 보는 시험
 ```
 
