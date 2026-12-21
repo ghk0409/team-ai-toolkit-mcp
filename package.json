@@ -1,0 +1,33 @@
+{
+  "name": "team-ai-toolkit-mcp",
+  "version": "0.1.0",
+  "description": "팀 AI 툴킷(에이전트 도구 추천, 설치 명령, 디자인 용어·UI 패턴)을 에이전트가 꺼내 쓰는 읽기 전용 MCP 서버",
+  "type": "module",
+  "bin": {
+    "team-ai-toolkit-mcp": "server.mjs"
+  },
+  "main": "server.mjs",
+  "files": [
+    "server.mjs",
+    "lib/",
+    "data/",
+    "scripts/"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node scripts/smoke-test.mjs",
+    "sync": "node scripts/sync-data.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ghk0409/team-ai-toolkit-mcp.git"
+  },
+  "homepage": "https://github.com/ghk0409/team-ai-toolkit-mcp"
+}
