@@ -26,5 +26,16 @@ for (const [name, args] of calls) {
   console.log(`\n===== ${name} ${JSON.stringify(args)}\n${text}`);
 }
 await client.close();
+
+// The answer must say so when the latest data can't be read, and stay quiet when local data was chosen on purpose.
+for (const [url, expected] of [["https://127.0.0.1:9", true], ["off", false]]) {
+  const c = new Client({ name: "smoke-test", version: "0" });
+  await c.connect(new StdioClientTransport({ command: process.execPath, args: [server], env: { ...process.env, TOOLKIT_DATA_URL: url } }));
+  const r = await c.callTool({ name: "get_tool", arguments: { tool: "context7" } });
+  await c.close();
+  const said = (r.content?.[0]?.text || "").includes("예비 데이터로 답했어요");
+  if (said !== expected) fail++;
+  console.log(`\n예비 데이터 안내 (TOOLKIT_DATA_URL=${url}): ${said ? "있음" : "없음"}${said === expected ? "" : " ← 예상과 달라요"}`);
+}
 if (fail) { console.error(`\n실패 ${fail}건`); process.exit(1); }
 console.log("\n모든 호출이 응답했어요.");
