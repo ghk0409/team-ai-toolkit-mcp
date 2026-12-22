@@ -53,11 +53,15 @@ const firstCmd = (t) => (t.i?.[0] || t.us?.[0] || null);
 const code = (c) => (c.includes("\n") ? "\n```\n" + c + "\n```" : "`" + c + "`");
 const tail = (I) => (I.D.warning ? `\n\n참고: ${I.D.warning}` : "");
 
+const SEC = { ok: "의심스러운 점 없음", warn: "확인할 점 있음", none: "점검 안 함" };
+const secLine = (s) => `보안 점검: ${SEC[s.r]}${s.d ? ` (${s.d})` : ""}${s.t ? `. ${s.t}` : ""}`;
+
 function toolBrief(I, t, i, note) {
   const fc = firstCmd(t);
   const lines = [`${i}. ${t.n} (id: ${t.id}) · ${I.meta.tiers[t.tier] || t.tier} · ${I.meta.kinds[t.k] || t.k}`, `   ${t.d}`];
   if (t.w) lines.push(`   언제: ${t.w}`);
   if (t.c) lines.push(`   주의: ${t.c}`);
+  if (SEC[t.sec?.r] && (t.sec.r !== "ok" || t.sec.t)) lines.push(`   ${secLine(t.sec)}`);
   if (fc) lines.push(`   ${t.i?.length ? "설치" : "사용"}: ${code(fc.c)}${RISKY.test(fc.c) ? " (스크립트를 바로 실행하는 명령이에요. 공식 주소인지 먼저 확인하세요)" : ""}`);
   const alts = (t.alt || []).filter((id) => I.BY[id]).map((id) => `${I.BY[id].n}(${id})`);
   if (alts.length) lines.push(`   대안: ${alts.join(", ")}`);
@@ -170,6 +174,7 @@ server.registerTool(
     if (agent) L.push(supports(t, agent) ? `${agent}: 지원 목록에 있어요.` : `${agent}: 공식 문서의 지원 목록에 없어요. 다른 에이전트용 설치법만 확인됐어요.`);
     if (t.w) L.push(`언제 쓰나: ${t.w}`);
     if (t.c) L.push(`주의: ${t.c}`);
+    if (SEC[t.sec?.r]) L.push(`${secLine(t.sec)}${t.sec.r === "none" ? "" : ". 공개된 코드를 훑어본 결과예요. 안전을 보장하지는 않아요."}`);
     if (t.mn) L.push(`관리 상태: ${t.mn}`);
     if (t.i?.length) {
       L.push("", "설치:");
