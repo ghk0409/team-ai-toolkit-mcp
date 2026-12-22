@@ -1,6 +1,6 @@
 {
   "name": "team-ai-toolkit-mcp",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "팀 AI 툴킷(에이전트 도구 추천, 설치 명령, 디자인 용어·UI 패턴)을 에이전트가 꺼내 쓰는 읽기 전용 MCP 서버",
   "type": "module",
   "bin": {

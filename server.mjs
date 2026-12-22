@@ -10,7 +10,8 @@ import { buildIndex, norm, expandEnglish } from "./lib/search.mjs";
 const pkg = JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8"));
 const ATLAS_SITE = "https://ui-pattern-atlas.pages.dev/";
 const TIER_W = { pick: 1.15, use: 1, watch: 0.8 };
-const RISKY = /\|\s*(ba|z)?sh\b|\|\s*iex\b/;
+// Commands that run a downloaded script right away: "curl … | sh", "irm … | iex", "iex (irm …)". Elixir's "iex -S mix" is not one.
+const RISKY = /\|\s*(ba|z)?sh\b|\|\s*(iex|invoke-expression)\b|\b(iex|invoke-expression)\s*[("'$]/i;
 
 // ---------- indexes (built once, on first call) ----------
 let IX = null;
