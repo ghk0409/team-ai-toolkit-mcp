@@ -114,7 +114,9 @@ Cursor, Windsurf, VS Code 등 MCP를 지원하는 곳이면 같은 방식(명령
 
 ### 오프라인용 기본 데이터 맞추기
 
-이 저장소의 `data/`는 team-ai-toolkit을 못 읽을 때만 쓰는 예비 사본이에요. 평소에는 안 맞춰도 MCP가 최신 내용을 보여 줘요. 오프라인에서도 최신에 가깝게 쓰고 싶을 때 이렇게 맞춰요.
+이 저장소의 `data/`는 team-ai-toolkit을 못 읽을 때만 쓰는 예비 사본이에요. 평소에는 안 맞춰도 MCP가 최신 내용을 보여 줘요.
+
+GitHub Actions가 매일 새벽 4시쯤(한국 시간) team-ai-toolkit과 비교해서, 바뀌었을 때만 테스트를 거쳐 자동으로 커밋해요(`.github/workflows/sync-data.yml`). 바로 맞추고 싶으면 Actions 탭에서 "예비 데이터 맞추기"를 직접 실행하거나 아래처럼 해요.
 
 ```bash
 npm install

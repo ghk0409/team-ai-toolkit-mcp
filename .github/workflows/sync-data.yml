@@ -1,0 +1,66 @@
+# team-ai-toolkit의 데이터가 바뀌었으면 오프라인용 예비 데이터(data/)를 맞춰요.
+name: 예비 데이터 맞추기
+
+on:
+  schedule:
+    - cron: "17 19 * * *" # 매일 04:17 (한국 시간)
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: sync-data
+
+jobs:
+  check:
+    name: 비교와 테스트
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      hash: ${{ steps.sync.outputs.hash }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: sync
+        name: 최신 데이터 받아 비교하기
+        run: |
+          npm run -s sync
+          if git diff --quiet -- data; then
+            echo "바뀐 데이터가 없어요."
+          else
+            echo "hash=$(cat data/data.json data/atlas.json data/terms.json | sha256sum | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          fi
+      - name: 새 데이터로 테스트하기
+        if: steps.sync.outputs.hash
+        run: |
+          npm ci --ignore-scripts
+          TOOLKIT_DATA_URL=off npm test
+
+  # 외부 패키지를 실행하지 않는 작업에만 쓰기 권한을 줘요.
+  update:
+    name: 커밋
+    needs: check
+    if: needs.check.outputs.hash
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: 테스트한 데이터 올리기
+        env:
+          TESTED: ${{ needs.check.outputs.hash }}
+        run: |
+          npm run -s sync
+          if [ "$(cat data/data.json data/atlas.json data/terms.json | sha256sum | cut -d' ' -f1)" != "$TESTED" ]; then
+            echo "::error::테스트한 뒤에 데이터가 또 바뀌었어요. 다시 실행해 주세요."
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/data.json data/atlas.json data/terms.json
+          git commit -m "예비 데이터 자동으로 맞추기"
+          git push
