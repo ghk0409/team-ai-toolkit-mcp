@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// Refreshes the offline copy in ./data from the page repository (ghk0409/team-ai-toolkit), the single source of truth.
-// The server reads the page repository directly at start-up; ./data is only used when that can't be reached.
+// Refreshes the offline copy in ./data from the toolkit page (https://toolkit.weissflow.dev), the single source of truth.
+// The server reads the page's site directly at start-up; ./data is only used when that can't be reached.
 //
 // Usage:
-//   npm run sync                      download data.json, atlas.json, terms.json from team-ai-toolkit (main)
+//   npm run sync                      download data.json, atlas.json, terms.json from https://toolkit.weissflow.dev
 //   npm run sync -- <folder>          copy them from a local clone of team-ai-toolkit instead
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 
 const SOURCE = process.env.TOOLKIT_DATA_URL && process.env.TOOLKIT_DATA_URL !== "off"
   ? process.env.TOOLKIT_DATA_URL
-  : "https://raw.githubusercontent.com/ghk0409/team-ai-toolkit/main";
+  : "https://toolkit.weissflow.dev";
 const FILES = {
   "data.json": (d) => Array.isArray(d?.tools) && d.tools.length > 0,
   "atlas.json": (d) => Array.isArray(d?.items) && Array.isArray(d?.cats),

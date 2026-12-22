@@ -56,7 +56,7 @@ cd ~/team-ai-toolkit-mcp && npm install
 claude mcp add team-toolkit -s user -- node ~/team-ai-toolkit-mcp/server.mjs
 ```
 
-데이터는 시작할 때마다 페이지 저장소에서 읽으니, `git pull`은 서버 코드가 바뀌었을 때만 하면 돼요.
+데이터는 시작할 때마다 툴킷 페이지(toolkit.weissflow.dev)에서 읽으니, `git pull`은 서버 코드가 바뀌었을 때만 하면 돼요.
 
 ### 연결 확인
 
@@ -100,27 +100,27 @@ Cursor, Windsurf, VS Code 등 MCP를 지원하는 곳이면 같은 방식(명령
 
 ## 데이터는 한 곳에서: team-ai-toolkit
 
-데이터의 기준은 페이지 저장소 [ghk0409/team-ai-toolkit](https://github.com/ghk0409/team-ai-toolkit)예요. 서버는 시작할 때마다 그 저장소 main 브랜치의 파일을 깃허브에서 직접 읽어요.
+데이터의 기준은 페이지 저장소 [ghk0409/team-ai-toolkit](https://github.com/ghk0409/team-ai-toolkit)예요. 서버는 시작할 때마다 그 저장소로 배포된 툴킷 페이지 [toolkit.weissflow.dev](https://toolkit.weissflow.dev)에서 파일을 직접 읽어요. 저장소 자체를 읽지 않으니, 저장소를 비공개로 돌려도 페이지가 열려 있는 한 MCP는 그대로 동작해요.
 
 | 파일 | 내용 | 읽는 곳 |
 |---|---|---|
-| `data.json` | 도구, 팀 기본 스택, 상황별 추천, 게시물 목록 | team-ai-toolkit |
-| `atlas.json` | UI Pattern Atlas 패턴 630개 | team-ai-toolkit |
-| `terms.json` | 툴킷 용어 사전 | team-ai-toolkit |
+| `data.json` | 도구, 팀 기본 스택, 상황별 추천, 게시물 목록 | https://toolkit.weissflow.dev/data.json |
+| `atlas.json` | UI Pattern Atlas 패턴 630개 | https://toolkit.weissflow.dev/atlas.json |
+| `terms.json` | 툴킷 용어 사전 | https://toolkit.weissflow.dev/terms.json |
 
-**게시물을 추가할 때는 team-ai-toolkit만 갱신하면 돼요.** 도구는 `data.json`, 용어는 `terms.json`을 고쳐 올리면 돼요. 페이지가 바뀌면 MCP도 다음 대화부터 같은 내용을 보여 줘요. 다시 설치할 필요도 없어요.
+**게시물을 추가할 때는 team-ai-toolkit만 갱신하면 돼요.** 도구는 `data.json`, 용어는 `terms.json`을 고쳐 올리면 돼요. 페이지 배포가 끝나면(보통 1~2분) MCP도 다음 대화부터 같은 내용을 보여 줘요. 다시 설치할 필요도 없어요.
 
-파일마다 4초 안에 못 읽으면(인터넷이 없거나 깃허브가 느릴 때) 이 저장소의 `data/` 폴더에 든 기본 데이터를 대신 써요. 그래서 오프라인에서도 동작해요. 이때는 답 끝에 예비 데이터로 답했다는 안내가 붙어요.
+파일마다 4초 안에 못 읽으면(인터넷이 없거나 페이지가 열리지 않을 때) 이 저장소의 `data/` 폴더에 든 기본 데이터를 대신 써요. 그래서 오프라인에서도 동작해요. 이때는 답 끝에 예비 데이터로 답했다는 안내가 붙어요.
 
 ### 오프라인용 기본 데이터 맞추기
 
-이 저장소의 `data/`는 team-ai-toolkit을 못 읽을 때만 쓰는 예비 사본이에요. 평소에는 안 맞춰도 MCP가 최신 내용을 보여 줘요.
+이 저장소의 `data/`는 툴킷 페이지를 못 읽을 때만 쓰는 예비 사본이에요. 평소에는 안 맞춰도 MCP가 최신 내용을 보여 줘요.
 
-GitHub Actions가 매일 새벽 4시쯤(한국 시간) team-ai-toolkit과 비교해서, 바뀌었을 때만 테스트를 거쳐 자동으로 커밋해요(`.github/workflows/sync-data.yml`). 바로 맞추고 싶으면 Actions 탭에서 "예비 데이터 맞추기"를 직접 실행하거나 아래처럼 해요.
+GitHub Actions가 매일 새벽 4시쯤(한국 시간) 툴킷 페이지의 데이터와 비교해서, 바뀌었을 때만 테스트를 거쳐 자동으로 커밋해요(`.github/workflows/sync-data.yml`). 바로 맞추고 싶으면 Actions 탭에서 "예비 데이터 맞추기"를 직접 실행하거나 아래처럼 해요.
 
 ```bash
 npm install
-npm run sync      # team-ai-toolkit main에서 data.json, atlas.json, terms.json을 받아 data/에 덮어써요
+npm run sync      # toolkit.weissflow.dev에서 data.json, atlas.json, terms.json을 받아 data/에 덮어써요
 npm test          # 서버를 띄워 세 기능을 실제로 불러 봐요
 git add data && git commit -m "기본 데이터 맞추기" && git push
 ```
@@ -131,17 +131,17 @@ git add data && git commit -m "기본 데이터 맞추기" && git push
 ### 읽는 곳 바꾸기
 
 - 인터넷 없이 설치된 데이터만 쓰려면: `-e TOOLKIT_DATA_URL=off`
-- 다른 저장소나 브랜치를 읽으려면: `-e TOOLKIT_DATA_URL=https://raw.githubusercontent.com/계정/저장소/브랜치`
+- 다른 곳에서 읽으려면 그 주소를 줘요(세 파일이 그 주소 바로 아래 있어야 해요): `-e TOOLKIT_DATA_URL=https://다른-주소`
 - 내 컴퓨터 폴더의 데이터를 쓰려면: `-e TOOLKIT_DATA_DIR=/폴더/경로` (그 폴더에 위 세 파일이 있어야 해요)
 
 ## 폴더 구조
 
 ```
 server.mjs              MCP 서버(stdio). 기능 3개
-lib/data.mjs            데이터 읽기 (team-ai-toolkit 최신 파일 → 못 읽으면 설치된 data/)
+lib/data.mjs            데이터 읽기 (toolkit.weissflow.dev 최신 파일 → 못 읽으면 설치된 data/)
 lib/search.mjs          한국어·영어 검색(단어 + 두 글자 조각, 드문 말에 가중치)
 data/                   오프라인용 기본 데이터와 UI Pattern Atlas 라이선스
-scripts/sync-data.mjs   team-ai-toolkit에서 오프라인용 기본 데이터(data/) 맞추기
+scripts/sync-data.mjs   툴킷 페이지에서 오프라인용 기본 데이터(data/) 맞추기
 scripts/smoke-test.mjs  서버를 띄워 기능을 실제로 불러 보는 시험
 ```
 
