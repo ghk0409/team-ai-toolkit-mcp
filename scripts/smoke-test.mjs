@@ -18,6 +18,7 @@ const calls = process.argv[2]
       ["get_tool", { tool: "context7", agent: "Codex" }],
       ["search_terms", { query: "아래에서 올라오는 창" }],
       ["search_terms", { group: "화면 상태" }],
+      ["search_terms", { group: "화면 점검" }],
     ];
 const { tools } = await client.listTools();
 console.log("도구:", tools.map((t) => t.name).join(", "));

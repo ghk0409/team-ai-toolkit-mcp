@@ -59,7 +59,14 @@ const secLine = (s) => `보안 점검: ${SEC[s.r]}${s.d ? ` (${s.d})` : ""}${s.t
 const TIER_SHORT = { pick: "추천", use: "상황별", watch: "지켜보기" };
 // "when to use" alone tells what the tool is for; the first sentence is enough to choose by.
 const when = (t) => (t.w || t.d).split(/(?<=[가-힣)])\. /)[0].replace(/ 골라요\.?$/, "").replace(/\.$/, "");
-const shelfLine = (t) => `- ${t.id} [${TIER_SHORT[t.tier] || t.tier}${t.sec?.r === "warn" ? "·보안 확인" : ""}] ${when(t)}`;
+// The list has no room for cautions, so a tool with a safety or licence concern carries a mark; get_tool says why.
+const SAFETY = /보안|악성코드|봇 차단|봇 탐지|권한|개인정보|유출/;
+const LICENCE = /GPL|Noncommercial|\bNC\b|Commons Clause|PolyForm|BUSL|Elastic|FSL|상업|자체|커스텀|LicenseRef/i;
+const marks = (t) => [
+  (t.sec?.r === "warn" || SAFETY.test(t.c || "")) && "보안 확인",
+  (!t.li || LICENCE.test(t.li) || /라이선스|비상업/.test(t.c || "")) && "라이선스 확인",
+].filter(Boolean).map((m) => `·${m}`).join("");
+const shelfLine = (t) => `- ${t.id} [${TIER_SHORT[t.tier] || t.tier}${marks(t)}] ${when(t)}`;
 const TIER_ORDER = { pick: 0, use: 1, watch: 2 };
 
 function shelf(I, tp, agent) {
@@ -95,7 +102,7 @@ function findTool(I, q) {
 // ---------- server ----------
 const server = new McpServer(
   { name: "team-ai-toolkit", version: pkg.version },
-  { instructions: "팀 AI 툴킷을 읽기 전용으로 조회해요. 플러그인·스킬·MCP·CLI를 고르거나 추천할 땐 recommend_tools(topic을 직접 골라 넣기), 설치 명령은 get_tool, 화면·모션·UI 패턴 이름은 search_terms, 만든 화면이나 코드를 점검할 땐 search_terms의 group(예: 화면 상태). 도구 없이 할 수 있는 일이면 부르지 않아도 돼요." }
+  { instructions: "팀 AI 툴킷(읽기 전용). 도구를 고를 땐 recommend_tools에 topic, 설치 명령은 get_tool, 화면·모션 이름은 search_terms, 화면을 만들거나 고친 뒤엔 search_terms의 group \"화면 점검\"으로 빠진 것을 확인해요. 도구 없이 할 수 있는 일이면 부르지 않아도 돼요." }
 );
 const RO = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
 
@@ -104,13 +111,13 @@ server.registerTool(
   {
     title: "상황에 맞는 도구 추천",
     description:
-      "List the team's vetted agent tools (plugins, skills, MCP servers, CLIs, apps) by topic. Choose 1-2 topics yourself from the list below, then pick only tools that truly fit from the result; if none fits, or you can just do the work, say so and recommend nothing. Then get_tool for install commands. With no arguments it returns the team's base stack (role adds role tools)." + (TOPIC_LIST ? "\nTopics: " + TOPIC_LIST : ""),
+      "List the team's vetted agent tools (plugins, skills, MCP servers, CLIs, apps) by topic. Choose 1-2 topics yourself from the list below, then pick only tools that truly fit; if none fits, or you can just do the work, recommend nothing. No arguments: the team's base stack." + (TOPIC_LIST ? "\nTopics: " + TOPIC_LIST : ""),
     inputSchema: {
-      topic: z.string().max(80).optional().describe("주제 id 1~2개, 쉼표로. 예: 'dev.qa' 또는 'ai.cost,dev.ctx'. 세부 주제는 'growth.video/edit'처럼"),
-      situation: z.string().max(300).optional().describe("하고 싶은 일이나 문제. topic을 모를 때만 넣어요"),
+      topic: z.string().max(80).optional().describe("주제 id 1~2개. 예: 'ai.cost,dev.ctx', 세부는 'growth.video/edit'"),
+      situation: z.string().max(300).optional().describe("topic을 모를 때만"),
       role: z.string().max(20).optional().describe("팀 역할: 개발, 디자인, 마케팅, 콘텐츠·영상, 문서·운영"),
-      agent: z.string().max(40).optional().describe("쓰는 에이전트. 예: Claude Code, Codex, Gemini CLI, Cursor"),
-      limit: z.number().int().min(1).max(10).optional().describe("situation만 넣었을 때 후보 개수 (기본 3)"),
+      agent: z.string().max(40).optional().describe("쓰는 에이전트. 예: Codex"),
+      limit: z.number().int().min(1).max(10).optional().describe("situation 후보 개수 (기본 3)"),
     },
     annotations: RO,
   },
@@ -125,7 +132,7 @@ server.registerTool(
       const bad = asked.filter((_, i) => !found[i]);
       const badNote = bad.length ? `\n\n없는 주제: ${bad.join(", ")}${got.length ? "" : `\n있는 주제: ${I.topics.map(topicIndexLine).join(" | ")}`}` : "";
       const body = got.map((t) => shelf(I, t, agent)).join("\n\n");
-      const foot = got.length ? "\n\n꼭 맞는 게 없으면 추천하지 마세요. 설치 명령은 get_tool." : "";
+      const foot = got.length ? "\n\n꼭 맞는 게 없으면 추천하지 마세요. 설치 명령과 '확인' 표시의 이유는 get_tool. 표시가 있으면 추천할 때 같이 알려 주세요." : "";
       return { content: [{ type: "text", text: (body + badNote + foot).trim() + agentNote + tail(I) }] };
     }
     const roleRow = role ? (I.g.roles || []).find((r) => norm(r[0]).includes(norm(role).trim()) || norm(role).includes(norm(r[0]))) : null;
@@ -169,10 +176,10 @@ server.registerTool(
   {
     title: "도구 상세와 설치·사용 명령",
     description:
-      "Get one toolkit tool's details: install commands, usage commands/prompts, supported agents, requirements, caution, link and license. Accepts the tool id or name (fuzzy).",
+      "One tool's install and usage commands, supported agents, requirements, caution, license and link.",
     inputSchema: {
-      tool: z.string().min(1).max(80).describe("도구 id 또는 이름. 예: context7, Superpowers"),
-      agent: z.string().max(40).optional().describe("쓰는 에이전트. 지원 여부를 함께 알려 줘요"),
+      tool: z.string().min(1).max(80).describe("도구 id 또는 이름. 예: context7"),
+      agent: z.string().max(40).optional().describe("쓰는 에이전트. 지원 여부도 알려 줘요"),
     },
     annotations: RO,
   },
@@ -216,18 +223,20 @@ server.registerTool(
   {
     title: "디자인 용어·UI 패턴 검색",
     description:
-      "Search the toolkit glossary (layout, transitions, motion, chart, dev-safety terms, with a ready request sentence) and the UI Pattern Atlas catalog (630 patterns/UX concepts). Use to name a UI precisely before asking for it. Korean or English. Pass group instead of query to get one whole checklist or word group, e.g. to check a screen or code you just made.",
+      "Find the exact name of a UI, layout, motion, chart or dev-safety idea in the toolkit glossary and the UI Pattern Atlas (630 patterns). Korean or English. Or pass group for a whole checklist, e.g. after you build or change a screen.",
     inputSchema: {
       query: z.string().min(1).max(120).optional().describe("찾는 화면·효과·개념. 예: '아래에서 올라오는 창', 'toast', '키 노출'"),
-      group: z.string().max(40).optional().describe("묶음 통째로. '화면 상태', '화면 디테일 다듬기'(화면을 만든 뒤), '개발 안전 용어', 'AI 기능 안전장치', 'MCP 연결 점검', '채팅 화면 다듬기', '회원가입 화면 다듬기', '테스트 종류' 등"),
-      scope: z.enum(["all", "glossary", "patterns"]).optional().describe("all(기본), glossary(툴킷 용어), patterns(UI Pattern Atlas)"),
+      group: z.string().max(40).optional().describe("점검표 통째로. '화면 점검'(화면을 만든 뒤), '개발 안전 용어', 'AI 기능 안전장치', 'MCP 연결 점검', '테스트 종류' 등"),
+      scope: z.enum(["all", "glossary", "patterns"]).optional().describe("glossary는 툴킷 용어, patterns는 UI Pattern Atlas"),
       limit: z.number().int().min(1).max(20).optional().describe("최대 개수 (기본 8)"),
     },
     annotations: RO,
   },
   async ({ query, group, scope = "all", limit = 8 }) => {
     const I = await ix();
-    const names = I.meta.groups.map((g) => g.group);
+    // A named check joins several groups, so a screen is checked with one call (terms.json meta.checks).
+    const checks = I.meta.checks || {};
+    const names = [...Object.keys(checks), ...I.meta.groups.map((g) => g.group)];
     const wanted = group || (names.some((n) => norm(n) === norm(query).trim()) ? query : "");
     if (wanted) {
       const n = norm(wanted).replace(/\s+/g, "");
@@ -235,11 +244,12 @@ server.registerTool(
       const hit = names.filter((x) => flat(x) === n);
       const gs = hit.length ? hit : names.filter((x) => flat(x).includes(n) || (n.length > 3 && n.includes(flat(x)))).slice(0, 2);
       if (!gs.length) return { content: [{ type: "text", text: `"${wanted}" 묶음이 없어요. 있는 묶음: ${names.join(", ")}` + tail(I) }] };
-      const text = gs.map((g) => {
+      const more = checks[gs[0]] ? "\n\n채팅·회원가입 화면이면 '채팅 화면 다듬기', '회원가입 화면 다듬기' 묶음도 있어요. 해당 없는 항목은 넣지 마세요." : "";
+      const text = [...new Set(gs.flatMap((g) => checks[g] || [g]))].map((g) => {
         const xs = I.D.terms.terms.filter((x) => x.group === g);
         return `## ${g} (${xs.length}개)\n` + xs.map((x) => `- ${x.name}: ${x.meaning || ""}${x.hex ? ` ${x.hex.join(" ")}` : ""}`).join("\n");
       }).join("\n\n");
-      return { content: [{ type: "text", text: text + tail(I) }] };
+      return { content: [{ type: "text", text: text + more + tail(I) }] };
     }
     if (!query) return { content: [{ type: "text", text: `query나 group 중 하나를 넣어 주세요. 있는 묶음: ${names.join(", ")}` + tail(I) }] };
     let hits = [];
