@@ -213,7 +213,7 @@ server.registerTool(
     if (t.nt) L.push("", `메모: ${t.nt.trim()}`);
     const alts = (t.alt || []).filter((id) => I.BY[id]).map((id) => `${I.BY[id].n}(${id})`);
     if (alts.length) L.push(`대안: ${alts.join(", ")}`);
-    if (t.src) L.push(`명령 출처: ${t.src}`);
+    if (t.src) L.push(`명령 출처: ${t.src}${t.ck ? ` (${t.ck}에 맞춰 봄, 실행은 안 해 봄)` : ""}`);
     return { content: [{ type: "text", text: L.join("\n") + tail(I) }] };
   }
 );
