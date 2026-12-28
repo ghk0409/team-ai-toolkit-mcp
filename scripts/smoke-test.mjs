@@ -12,9 +12,12 @@ const calls = process.argv[2]
   ? JSON.parse(process.argv[2])
   : [
       ["recommend_tools", { situation: "AI가 오래된 API로 코드를 짜요" }],
-      ["recommend_tools", { role: "디자인" }],
+      ["recommend_tools", { role: "디자인", agent: "claude-code" }],
+      ["recommend_tools", { topic: "dev.qa" }],
+      ["recommend_tools", { topic: "growth.video/edit, ai.cost", agent: "codex-cli" }],
       ["get_tool", { tool: "context7", agent: "Codex" }],
       ["search_terms", { query: "아래에서 올라오는 창" }],
+      ["search_terms", { group: "화면 상태" }],
     ];
 const { tools } = await client.listTools();
 console.log("도구:", tools.map((t) => t.name).join(", "));

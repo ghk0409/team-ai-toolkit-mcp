@@ -1,0 +1,984 @@
+{
+ "recommend": [
+  {
+   "id": "r01",
+   "set": "first",
+   "q": "새 기능 만들기 전에 요구사항부터 정리하고 싶어",
+   "ok": [
+    "superpowers",
+    "speckit",
+    "mattpocock",
+    "bmad",
+    "gsd"
+   ]
+  },
+  {
+   "id": "r02",
+   "set": "first",
+   "q": "버그 원인을 못 찾겠어. 체계적으로 디버깅하게 하고 싶어",
+   "ok": [
+    "superpowers",
+    "mattpocock",
+    "chromedevtools"
+   ]
+  },
+  {
+   "id": "r03",
+   "set": "first",
+   "q": "웹페이지가 느린데 어디가 문제인지 모르겠어",
+   "ok": [
+    "chromedevtools"
+   ]
+  },
+  {
+   "id": "r04",
+   "set": "first",
+   "q": "콘솔 에러가 계속 나는데 에이전트가 직접 보게 하고 싶어",
+   "ok": [
+    "chromedevtools",
+    "playwright"
+   ]
+  },
+  {
+   "id": "r05",
+   "set": "first",
+   "q": "오래된 레거시 코드를 안전하게 리팩토링하고 싶어",
+   "ok": [
+    "serena",
+    "superpowers",
+    "mattpocock",
+    "karpathy",
+    "codegraph",
+    "codebasememory"
+   ]
+  },
+  {
+   "id": "r06",
+   "set": "first",
+   "q": "PR 올리기 전에 코드 리뷰 받고 싶어",
+   "ok": [
+    "codereview",
+    "gstack"
+   ]
+  },
+  {
+   "id": "r07",
+   "set": "first",
+   "q": "API 키가 코드에 들어갔는지 점검해 줘",
+   "ok": [
+    "securityguidance",
+    "trailofbits",
+    "cfsecurity",
+    "infisical"
+   ]
+  },
+  {
+   "id": "r08",
+   "set": "first",
+   "q": "토큰이 너무 빨리 닳아",
+   "ok": [
+    "ccusage",
+    "rtk",
+    "headroom",
+    "contextmode",
+    "caveman",
+    "codegraph",
+    "codebasememory"
+   ]
+  },
+  {
+   "id": "r09",
+   "set": "first",
+   "q": "처음 보는 저장소 구조를 빨리 파악해야 해",
+   "ok": [
+    "understand",
+    "serena",
+    "graphify",
+    "codegraph",
+    "codebasememory"
+   ]
+  },
+  {
+   "id": "r10",
+   "set": "first",
+   "q": "에이전트가 코드를 너무 길고 복잡하게 짜",
+   "ok": [
+    "ponytail",
+    "karpathy"
+   ]
+  },
+  {
+   "id": "r11",
+   "set": "first",
+   "q": "세션이 바뀌면 에이전트가 맥락을 잊어버려",
+   "ok": [
+    "planningfiles",
+    "claudemem",
+    "basemode"
+   ]
+  },
+  {
+   "id": "r12",
+   "set": "first",
+   "q": "React useEffect 무한 루프 고쳐 줘",
+   "ok": []
+  },
+  {
+   "id": "r13",
+   "set": "first",
+   "q": "PostgreSQL 느린 쿼리 튜닝하고 인덱스 잡아 줘",
+   "ok": []
+  },
+  {
+   "id": "r14",
+   "set": "first",
+   "q": "쿠버네티스 배포 yaml 검토해 줘",
+   "ok": []
+  },
+  {
+   "id": "r15",
+   "set": "first",
+   "q": "테스트가 없는 프로젝트에 단위 테스트를 붙이고 싶어",
+   "ok": [
+    "superpowers",
+    "mattpocock"
+   ]
+  },
+  {
+   "id": "r16",
+   "set": "first",
+   "q": "화면이 너무 AI가 만든 티가 나",
+   "ok": [
+    "taste",
+    "impeccable",
+    "unslop",
+    "hallmark",
+    "frontend-design",
+    "uiuxpromax",
+    "appledesign"
+   ]
+  },
+  {
+   "id": "r17",
+   "set": "first",
+   "q": "토스 앱 같은 느낌으로 만들고 싶어",
+   "ok": [
+    "awesomedesignmd",
+    "refero",
+    "taste"
+   ]
+  },
+  {
+   "id": "r18",
+   "set": "first",
+   "q": "대시보드 차트를 보기 좋게 만들고 싶어",
+   "ok": [
+    "lieflat",
+    "openui",
+    "uipatternatlas",
+    "uiuxpromax",
+    "impeccable",
+    "frontend-design",
+    "iartmotion"
+   ]
+  },
+  {
+   "id": "r19",
+   "set": "first",
+   "q": "버튼 누를 때 쫀득한 애니메이션 넣어 줘",
+   "ok": [
+    "emilskills",
+    "transitions",
+    "gsapskills"
+   ]
+  },
+  {
+   "id": "r20",
+   "set": "first",
+   "q": "접근성 점검하고 싶어",
+   "ok": [
+    "uxdesigner",
+    "appledesign",
+    "uipatternatlas",
+    "impeccable",
+    "modernweb"
+   ]
+  },
+  {
+   "id": "r21",
+   "set": "first",
+   "q": "이미 만든 화면 디자인을 검토해 줘",
+   "ok": [
+    "impeccable",
+    "unslop",
+    "appledesign",
+    "uipatternatlas",
+    "uxdesigner"
+   ]
+  },
+  {
+   "id": "r22",
+   "set": "first",
+   "q": "모바일에서 레이아웃이 깨져",
+   "ok": [
+    "playwright",
+    "chromedevtools",
+    "modernweb",
+    "impeccable"
+   ]
+  },
+  {
+   "id": "r23",
+   "set": "first",
+   "q": "회의록 정리해 줘",
+   "ok": [
+    "whisperlivekit",
+    "knowledgework",
+    "openproject"
+   ]
+  },
+  {
+   "id": "r24",
+   "set": "first",
+   "q": "발표 자료 PPT 만들어 줘",
+   "ok": [
+    "anthropicskills",
+    "pptmaster",
+    "frontend-slides",
+    "guizang-ppt",
+    "huashu-design",
+    "beautiful-html-templates",
+    "genoffice"
+   ]
+  },
+  {
+   "id": "r25",
+   "set": "first",
+   "q": "기술 문서랑 README를 잘 쓰게 하고 싶어",
+   "ok": [
+    "humanize-kr",
+    "anthropicskills",
+    "knowledgework"
+   ]
+  },
+  {
+   "id": "r26",
+   "set": "first",
+   "q": "블로그 글 검색 노출 올리고 싶어",
+   "ok": [
+    "marketingskills",
+    "claudeseo",
+    "geoseo",
+    "openseo",
+    "notfair"
+   ]
+  },
+  {
+   "id": "r27",
+   "set": "first",
+   "q": "제품 소개 영상 만들고 싶어",
+   "ok": [
+    "hyperframes",
+    "remotion",
+    "brag",
+    "stageshow",
+    "shotcraft",
+    "cinetic",
+    "motiongfx"
+   ]
+  },
+  {
+   "id": "r28",
+   "set": "first",
+   "q": "엑셀 파일 읽어서 요약해 줘",
+   "ok": [
+    "anthropicskills",
+    "markitdown",
+    "genoffice"
+   ]
+  },
+  {
+   "id": "r29",
+   "set": "first",
+   "q": "점심 메뉴 추천해 줘",
+   "ok": []
+  },
+  {
+   "id": "r30",
+   "set": "first",
+   "q": "My agent keeps using deprecated Next.js APIs",
+   "ok": [
+    "context7",
+    "modernweb"
+   ]
+  },
+  {
+   "id": "r31",
+   "set": "first",
+   "q": "Find the root cause of a flaky test",
+   "ok": [
+    "superpowers",
+    "playwright",
+    "mattpocock"
+   ]
+  },
+  {
+   "id": "r32",
+   "set": "first",
+   "q": "Refactor a large TypeScript monorepo safely",
+   "ok": [
+    "serena",
+    "codegraph",
+    "codebasememory",
+    "superpowers",
+    "understand"
+   ]
+  },
+  {
+   "id": "r33",
+   "set": "first",
+   "q": "Reduce token usage from long test logs",
+   "ok": [
+    "rtk",
+    "headroom",
+    "contextmode"
+   ]
+  },
+  {
+   "id": "r34",
+   "set": "first",
+   "q": "Audit my repo for leaked secrets",
+   "ok": [
+    "securityguidance",
+    "trailofbits",
+    "cfsecurity",
+    "infisical"
+   ]
+  },
+  {
+   "id": "r35",
+   "set": "first",
+   "q": "Make the landing page look less generic",
+   "ok": [
+    "taste",
+    "impeccable",
+    "unslop",
+    "hallmark",
+    "frontend-design",
+    "uiuxpromax",
+    "appledesign",
+    "awesomedesignmd"
+   ]
+  },
+  {
+   "id": "r36",
+   "set": "first",
+   "q": "Set up CI/CD with GitHub Actions",
+   "ok": [],
+   "also": [
+    "githubmcp"
+   ]
+  },
+  {
+   "id": "r37",
+   "set": "first",
+   "q": "뭔가 좀 답답한데 더 잘하고 싶어",
+   "ok": []
+  },
+  {
+   "id": "r38",
+   "set": "first",
+   "q": "에이전트 여러 개를 동시에 돌리고 싶어",
+   "ok": [
+    "orca",
+    "herdr",
+    "jcode",
+    "magpie"
+   ]
+  },
+  {
+   "id": "r39",
+   "set": "first",
+   "q": "커밋 메시지랑 PR 설명 자동으로 써 줘",
+   "ok": [
+    "githubmcp",
+    "caveman"
+   ]
+  },
+  {
+   "id": "r40",
+   "set": "first",
+   "q": "피그마 디자인을 코드로 옮기고 싶어",
+   "ok": [],
+   "also": [
+    "openaiplugins",
+    "stitch"
+   ]
+  },
+  {
+   "id": "n01",
+   "set": "new",
+   "q": "매번 같은 실수 안 하게 프로젝트 규칙 파일을 잘 쓰고 싶어",
+   "ok": [
+    "karpathy",
+    "ecc",
+    "ccbestpractice",
+    "basemode"
+   ]
+  },
+  {
+   "id": "n02",
+   "set": "new",
+   "q": "서버 로그를 붙여 넣으면 대화가 금방 꽉 차",
+   "ok": [
+    "contextmode",
+    "headroom",
+    "rtk"
+   ]
+  },
+  {
+   "id": "n03",
+   "set": "new",
+   "q": "로그인된 사내 관리자 화면에서 에이전트가 대신 클릭해 줬으면 해",
+   "ok": [
+    "agent360browser",
+    "vessel",
+    "agentbrowser",
+    "chromedevtools",
+    "playwright"
+   ]
+  },
+  {
+   "id": "n04",
+   "set": "new",
+   "q": "첫 화면에 3D 배경 하나 넣고 싶어",
+   "ok": [
+    "threeui",
+    "r3f",
+    "threejsskills",
+    "shadergradient",
+    "cloudlab",
+    "mengtoskills",
+    "glslstudies"
+   ]
+  },
+  {
+   "id": "n05",
+   "set": "new",
+   "q": "아이콘을 한 세트로 맞추고 싶어",
+   "ok": [
+    "better-icons",
+    "neaticons"
+   ]
+  },
+  {
+   "id": "n06",
+   "set": "new",
+   "q": "회의 녹음을 글로 바꾸고 싶은데 외부로 보내면 안 돼",
+   "ok": [
+    "whisperlivekit",
+    "openwhispr"
+   ]
+  },
+  {
+   "id": "n07",
+   "set": "new",
+   "q": "AI가 쓴 공지가 번역투라 어색해",
+   "ok": [
+    "humanize-kr"
+   ]
+  },
+  {
+   "id": "n08",
+   "set": "new",
+   "q": "서브에이전트를 역할별로 나눠 쓰고 싶어",
+   "ok": [
+    "wshobson",
+    "agencyagents",
+    "awesomesubagents",
+    "codetemplates",
+    "bmad"
+   ]
+  },
+  {
+   "id": "n09",
+   "set": "new",
+   "q": "시스템 구조도를 그려야 해",
+   "ok": [
+    "archify",
+    "diagramdesign",
+    "anatomy",
+    "manimskill"
+   ]
+  },
+  {
+   "id": "n10",
+   "set": "new",
+   "q": "명세서부터 쓰고 개발하고 싶어",
+   "ok": [
+    "speckit",
+    "bmad",
+    "superpowers",
+    "gsd",
+    "mattpocock"
+   ]
+  },
+  {
+   "id": "n11",
+   "set": "new",
+   "q": "긴 유튜브 영상을 쇼츠 여러 개로 자르고 싶어",
+   "ok": [
+    "autoclip",
+    "openshorts",
+    "claudeshorts"
+   ]
+  },
+  {
+   "id": "n12",
+   "set": "new",
+   "q": "랜딩 페이지 참고할 만한 사례가 필요해",
+   "ok": [
+    "landbook",
+    "refero",
+    "recent",
+    "awesomedesignmd",
+    "sceneai"
+   ]
+  },
+  {
+   "id": "n13",
+   "set": "new",
+   "q": "슬랙에 사내 봇을 붙이고 싶어",
+   "ok": [
+    "langbot",
+    "openworker",
+    "orca"
+   ]
+  },
+  {
+   "id": "n14",
+   "set": "new",
+   "q": "이메일 형식 확인하는 정규식 하나만 만들어 줘",
+   "ok": []
+  },
+  {
+   "id": "n15",
+   "set": "new",
+   "q": "파이썬 버전 올리면서 의존성 충돌 해결해 줘",
+   "ok": []
+  },
+  {
+   "id": "n16",
+   "set": "new",
+   "q": "도커 이미지 용량 줄여 줘",
+   "ok": []
+  },
+  {
+   "id": "n17",
+   "set": "new",
+   "q": "밖으로 못 내보내는 사내 문서로 질문하고 답을 받고 싶어",
+   "ok": [
+    "surfsense",
+    "autoontology"
+   ]
+  },
+  {
+   "id": "n18",
+   "set": "new",
+   "q": "Keep API secrets out of the agent's context",
+   "ok": [
+    "infisical",
+    "securityguidance"
+   ]
+  },
+  {
+   "id": "n19",
+   "set": "new",
+   "q": "Our PRs need a second pair of eyes",
+   "ok": [
+    "codereview",
+    "gstack"
+   ]
+  },
+  {
+   "id": "n20",
+   "set": "new",
+   "q": "Turn an existing PowerPoint into a web deck",
+   "ok": [
+    "frontend-slides"
+   ]
+  },
+  {
+   "id": "n21",
+   "set": "new",
+   "q": "The agent forgets decisions between sessions",
+   "ok": [
+    "planningfiles",
+    "claudemem",
+    "basemode"
+   ]
+  },
+  {
+   "id": "n22",
+   "set": "new",
+   "q": "Rename this variable across the file",
+   "ok": []
+  },
+  {
+   "id": "n23",
+   "set": "new",
+   "q": "Check whether our site shows up in ChatGPT answers",
+   "ok": [
+    "geoseo",
+    "notfair",
+    "claudeseo",
+    "openseo"
+   ]
+  },
+  {
+   "id": "n24",
+   "set": "new",
+   "q": "이 함수 시간 복잡도 설명해 줘",
+   "ok": []
+  },
+  {
+   "id": "n25",
+   "set": "new",
+   "q": "밖에서 폰으로 에이전트 작업을 이어 하고 싶어",
+   "ok": [
+    "t3code",
+    "orca"
+   ]
+  },
+  {
+   "id": "n26",
+   "set": "new",
+   "q": "구글 광고비가 어디서 새는지 보고 싶어",
+   "ok": [
+    "marketingengineering",
+    "claudeads",
+    "notfair"
+   ]
+  },
+  {
+   "id": "h01",
+   "set": "held",
+   "q": "에이전트가 끝났다고 하는데 막상 눌러 보면 안 돼",
+   "ok": [
+    "playwright",
+    "chromedevtools",
+    "superpowers",
+    "agentbrowser",
+    "gstack"
+   ]
+  },
+  {
+   "id": "h02",
+   "set": "held",
+   "q": "코드 고칠 때마다 상관없는 파일까지 건드려",
+   "ok": [
+    "karpathy",
+    "ponytail"
+   ]
+  },
+  {
+   "id": "h03",
+   "set": "held",
+   "q": "디자이너가 없는데 색이랑 글꼴 기준부터 필요해",
+   "ok": [
+    "uiuxpromax",
+    "awesomedesignmd",
+    "taste",
+    "frontend-design",
+    "vibrant",
+    "googlefonts"
+   ]
+  },
+  {
+   "id": "h04",
+   "set": "held",
+   "q": "고객 문의가 인스타랑 메일로 따로 와서 정신없어",
+   "ok": [
+    "chatwoot"
+   ]
+  },
+  {
+   "id": "h05",
+   "set": "held",
+   "q": "노션을 못 쓰는 환경이라 사내에 둘 문서 도구가 필요해",
+   "ok": [
+    "appflowy"
+   ]
+  },
+  {
+   "id": "h06",
+   "set": "held",
+   "q": "논문 PDF 수십 개를 에이전트가 읽기 좋게 만들고 싶어",
+   "ok": [
+    "markitdown",
+    "graphify",
+    "surfsense"
+   ]
+  },
+  {
+   "id": "h07",
+   "set": "held",
+   "q": "우리 분야 레딧 반응 좀 모아 와",
+   "ok": [
+    "last30days",
+    "agentreach"
+   ]
+  },
+  {
+   "id": "h08",
+   "set": "held",
+   "q": "어제 하던 작업 이어서 하려면 설명을 또 해야 해",
+   "ok": [
+    "planningfiles",
+    "claudemem",
+    "basemode",
+    "gsd"
+   ]
+  },
+  {
+   "id": "h09",
+   "set": "held",
+   "q": "모달 열릴 때 뚝뚝 끊기는 느낌이야",
+   "ok": [
+    "emilskills",
+    "transitions",
+    "gsapskills",
+    "chromedevtools"
+   ]
+  },
+  {
+   "id": "h10",
+   "set": "held",
+   "q": "에이전트가 쓰는 CSS가 요즘 문법이 아니야",
+   "ok": [
+    "modernweb",
+    "context7"
+   ]
+  },
+  {
+   "id": "h11",
+   "set": "held",
+   "q": "n8n 플로우를 말로 만들고 싶어",
+   "ok": [
+    "n8nmcp"
+   ]
+  },
+  {
+   "id": "h12",
+   "set": "held",
+   "q": "깃허브 이슈 정리를 에이전트에게 맡기고 싶어",
+   "ok": [
+    "githubmcp"
+   ]
+  },
+  {
+   "id": "h13",
+   "set": "held",
+   "q": "이 JSON을 CSV로 바꿔 줘",
+   "ok": []
+  },
+  {
+   "id": "h14",
+   "set": "held",
+   "q": "변수 이름 추천해 줘",
+   "ok": []
+  },
+  {
+   "id": "h15",
+   "set": "held",
+   "q": "next build가 타입 에러로 실패해",
+   "ok": []
+  },
+  {
+   "id": "h16",
+   "set": "held",
+   "q": "사내 위키에 올릴 개념 그림 한 장이 필요해",
+   "ok": [
+    "anatomy",
+    "orangeline",
+    "diagramdesign",
+    "archify"
+   ]
+  },
+  {
+   "id": "h17",
+   "set": "held",
+   "q": "Which of my sessions burned the most money last week?",
+   "ok": [
+    "ccusage"
+   ]
+  },
+  {
+   "id": "h18",
+   "set": "held",
+   "q": "We keep five terminals open with different coding agents",
+   "ok": [
+    "herdr",
+    "orca",
+    "jcode",
+    "magpie"
+   ]
+  },
+  {
+   "id": "h19",
+   "set": "held",
+   "q": "Make screenshots for the App Store listing",
+   "ok": [
+    "appstoreshots",
+    "ultramock"
+   ]
+  },
+  {
+   "id": "h20",
+   "set": "held",
+   "q": "Write a commit message for these changes",
+   "ok": []
+  },
+  {
+   "id": "h21",
+   "set": "held",
+   "q": "Audit our codebase the way a security firm would",
+   "ok": [
+    "trailofbits",
+    "cfsecurity"
+   ]
+  },
+  {
+   "id": "h22",
+   "set": "held",
+   "q": "Give Codex and Claude Code users the same skills",
+   "ok": [
+    "skillscli",
+    "ecc",
+    "openaiplugins"
+   ]
+  },
+  {
+   "id": "h23",
+   "set": "held",
+   "q": "회사 캐릭터 시안을 몇 개 보고 싶어",
+   "ok": [
+    "ipaslogo"
+   ]
+  },
+  {
+   "id": "h24",
+   "set": "held",
+   "q": "회사 컴퓨터에서 돌릴 작은 모델이 필요해",
+   "ok": [
+    "unsloth",
+    "strata",
+    "opensetllm",
+    "magnitude",
+    "basalt"
+   ]
+  }
+ ],
+ "terms": [
+  {
+   "q": "아래에서 올라오는 창",
+   "re": "bottom sheet"
+  },
+  {
+   "q": "카드에 마우스 올리면 살짝 떠오르는 효과",
+   "re": "lift|hover|elevat"
+  },
+  {
+   "q": "숫자가 촤르륵 올라가는 효과",
+   "re": "count|ticker|odometer|rolling"
+  },
+  {
+   "q": "로딩할 때 회색 뼈대 보여주는 거",
+   "re": "skeleton"
+  },
+  {
+   "q": "스크롤하면 하나씩 나타나게",
+   "re": "reveal|stagger|scroll.*(fade|in)"
+  },
+  {
+   "q": "목록에서 옆으로 밀어서 삭제",
+   "re": "swipe"
+  },
+  {
+   "q": "지운 다음 되돌리기",
+   "re": "undo"
+  },
+  {
+   "q": "잠깐 떴다 사라지는 알림",
+   "re": "toast|snackbar"
+  },
+  {
+   "q": "글자가 한 글자씩 타이핑되는 효과",
+   "re": "typewriter|typing"
+  },
+  {
+   "q": "배경이 흐릿한 유리 느낌",
+   "re": "glass"
+  },
+  {
+   "q": "끝까지 내리면 계속 불러오기",
+   "re": "infinite"
+  },
+  {
+   "q": "상단에 고정되는 메뉴",
+   "re": "sticky|fixed"
+  },
+  {
+   "q": "데이터가 아무것도 없을 때 화면",
+   "re": "empty"
+  },
+  {
+   "q": "쫀득한 움직임",
+   "re": "spring|elastic|bounce|overshoot"
+  },
+  {
+   "q": "가입할 때 단계 나눠서 받기",
+   "re": "step|wizard|progressive|multi"
+  },
+  {
+   "q": "command palette",
+   "re": "command palette"
+  },
+  {
+   "q": "drag to reorder list",
+   "re": "reorder|sortable|drag"
+  },
+  {
+   "q": "표에서 첫 번째 열 고정",
+   "re": "sticky|frozen|freeze|pin"
+  },
+  {
+   "q": "탭 바꿀 때 밑줄이 따라 움직임",
+   "re": "indicator|underline"
+  },
+  {
+   "q": "비밀번호 없이 로그인",
+   "re": "magic|passkey|otp|passwordless"
+  },
+  {
+   "q": "사진 누르면 크게 보기",
+   "re": "lightbox|zoom"
+  },
+  {
+   "q": "옆에서 밀려 나오는 메뉴",
+   "re": "drawer|side sheet|sidebar|off.?canvas"
+  },
+  {
+   "q": "저장 안 하고 나갈 때 물어보기",
+   "re": "unsaved|leave|discard|dirty|exit"
+  },
+  {
+   "q": "버튼 누르면 로딩 돌다가 체크로 바뀌는",
+   "re": "loading button|success|morph|check|button"
+  },
+  {
+   "q": "페이지 넘어갈 때 이미지가 이어지는 전환",
+   "re": "shared element|view transition|hero|morph"
+  }
+ ]
+}
