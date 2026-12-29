@@ -9,11 +9,14 @@ on:
         description: "공개된 npx 명령으로 시험 (끄면 이 브랜치의 코드로)"
         type: boolean
         default: false
+      os:
+        description: "시험할 컴퓨터 (띄어쓰기 없이, 예: macos-latest). all이면 셋 다"
+        default: all
 
 permissions: {}
 
 concurrency:
-  group: setup-check
+  group: setup-check-${{ inputs.os }}
   cancel-in-progress: true
 
 jobs:
@@ -24,7 +27,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: ${{ fromJSON(inputs.os == 'all' && '["ubuntu-latest","macos-latest","windows-latest"]' || format('["{0}"]', inputs.os)) }}
         part: [clean, some, fail]
         exclude:
           - { os: windows-latest, part: fail } # 일부러 실패시키는 방법이 bash용이에요
