@@ -7,13 +7,13 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { BASE } from "../lib/setup.mjs";
+import { BASE, SERVERS } from "../lib/setup.mjs";
 
 if (!process.env.CI && !process.argv.includes("--here")) { console.error("버려도 되는 컴퓨터에서만 돌려요."); process.exit(2); }
 const CLI = fileURLToPath(new URL("../cli.mjs", import.meta.url)), SETUP = process.env.SETUP_CMD || `node "${CLI}" setup`;
 const win = process.platform === "win32", mac = process.platform === "darwin", sep = path.delimiter;
 const ROOT = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), "setup-check-"));
-const ALL = BASE.flatMap((t) => t.plugins || []);
+const ADD = BASE.flatMap((t) => t.add || []), ALL = ADD.filter((id) => !SERVERS[id]); // ALL: 플러그인
 const CANARY = "ghp_setupcheckcanary0123456789";
 const parts = process.argv.slice(2).filter((a) => a !== "--here"), part = (n) => !parts.length || parts.includes(n); // clean, some, fail
 let fail = 0;
@@ -45,7 +45,8 @@ function place(name, { shim, extra = {} } = {}) {
     const i = ev.find((e) => e.subtype === "init") || {};
     return { opened: !!i.session_id, plugins: (i.plugins || []).filter((p) => p.path !== "builtin").map((p) => p.source || p.name), skills: i.skills || [], commands: i.slash_commands || [], mcp: i.mcp_servers || [], errors: i.plugin_errors || [], hooks: ev.filter((e) => e.subtype === "hook_response").map((e) => ({ n: e.hook_name || e.hook_event, exit: e.exit_code ?? null })) };
   };
-  return { home, cwd, env, sh, setup, list, settings, session };
+  const servers = () => JSON.parse(fs.readFileSync(path.join(home, ".claude.json"), "utf8")).mcpServers || {};
+  return { home, cwd, env, sh, setup, list, settings, servers, session };
 }
 const ids = (P) => P.list().map((p) => p.id).sort();
 const same = (a, b) => JSON.stringify([...a].sort()) === JSON.stringify([...b].sort());
@@ -69,16 +70,16 @@ if (part("clean")) {
   const t0 = Date.now(), r = P.setup("--yes");
   console.log(r.out.replace(/^/gm, "    | "));
   check(`설치 (${Math.round((Date.now() - t0) / 1000)}초)`, r.rc === 0, r.rc);
-  check("플러그인 8개가 모두 켜짐", same(ids(P), ALL) && P.list().every((p) => p.enabled && !p.errors?.length), P.list());
+  check("플러그인 7개가 모두 켜짐", same(ids(P), ALL) && P.list().every((p) => p.enabled && !p.errors?.length), P.list());
   const s = P.session();
-  check("새 대화가 플러그인 8개를 읽어 들임", s.opened && !s.errors.length && ALL.every((id) => s.plugins.some((x) => x === id || x === id.split("@")[0])), s);
+  check("새 대화가 플러그인 7개를 읽어 들임", s.opened && !s.errors.length && ALL.every((id) => s.plugins.some((x) => x === id || x === id.split("@")[0])), s);
   const cnt = (p) => new Set([...s.skills, ...s.commands].filter((x) => String(x).startsWith(p + ":"))).size;
   const c = Object.fromEntries(["superpowers", "code-review", "document-skills", "example-skills"].map((p) => [p, cnt(p)]));
   check(`스킬·명령이 보임 ${JSON.stringify(c)}`, Object.values(c).every(Boolean));
   check(`시작 훅이 돎 ${JSON.stringify(s.hooks)}`, s.hooks.length > 0 && s.hooks.every((h) => h.exit === 0));
   const m = P.sh("claude mcp list").out;
   console.log(m.replace(/^/gm, "    | "));
-  check("Context7 연결", /context7.*(✓|✔|√) Connected/.test(m));
+  check("Context7이 로그인 없이 연결", /context7.*(✓|✔|√) Connected/.test(m));
   check("Playwright 연결", /playwright.*(✓|✔|√) Connected/.test(m));
   check("GitHub MCP는 등록만 되고 연결은 안 됨(가짜 토큰)", /github.*githubcopilot/.test(m) && !/github:github.*Connected/.test(m));
   const root = P.list().find((p) => p.id.startsWith("security-guidance")).installPath;
@@ -99,7 +100,7 @@ if (part("clean")) {
   console.log("\n3. 되돌리기");
   const x = P.setup("--remove --yes");
   console.log(x.out.replace(/^/gm, "    | "));
-  check("모두 지워짐", x.rc === 0 && !P.list().length, x.out);
+  check("모두 지워짐", x.rc === 0 && !P.list().length && !Object.keys(P.servers()).length, x.out);
   const s3 = P.session();
   check("새 대화에도 없음", s3.opened && !s3.plugins.some((p) => ALL.some((id) => p === id || p === id.split("@")[0])), s3.plugins);
   check("설정과 기록이 남지 않음", !Object.keys(JSON.parse(P.settings()).enabledPlugins || {}).length && !P.settings().includes("anthropic-agent-skills") && !fs.existsSync(path.join(P.home, ".claude/team-ai-toolkit-setup.json")), P.settings());
