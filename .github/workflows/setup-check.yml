@@ -9,8 +9,6 @@ on:
         description: "공개된 npx 명령으로 시험 (끄면 이 브랜치의 코드로)"
         type: boolean
         default: false
-  push:
-    branches: [topic-shelf]
 
 permissions: {}
 

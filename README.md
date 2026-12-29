@@ -99,6 +99,44 @@ args = ["-y", "github:ghk0409/team-ai-toolkit-mcp"]
 
 Cursor, Windsurf, VS Code 등 MCP를 지원하는 곳이면 같은 방식(명령 `npx`, 인수 `-y github:ghk0409/team-ai-toolkit-mcp`)으로 붙일 수 있어요. 각 도구의 MCP 설정 화면을 따라 하세요.
 
+## 팀 기본 도구 한 번에 설치 (setup)
+
+팀 기본 스택 8개를 Claude Code에 한 번에 준비하는 명령이에요. MCP 서버와는 따로 돌고, 이 명령만 내 컴퓨터에 설치를 해요.
+
+```bash
+npx -y github:ghk0409/team-ai-toolkit-mcp setup
+```
+
+무엇을 설치할지, 설치하면 저절로 도는 것이 무엇인지 먼저 보여 주고 물어봐요. 이미 있는 도구는 건드리지 않고, 여러 번 실행해도 괜찮아요. 하나가 실패해도 나머지는 설치하고, 다시 실행하면 빠진 것만 해 봐요.
+
+| 옵션 | 하는 일 |
+|---|---|
+| `--dry-run` | 보여 주기만 하고 끝내요 |
+| `--yes` | 묻지 않고 설치해요 |
+| `--remove` | 이 명령이 설치한 것만 지워요. 원래 있던 것은 남겨요 |
+
+| 도구 | 설치하는 것 | 저절로 도는 것 |
+|---|---|---|
+| Superpowers | 플러그인(공식 마켓) | 대화를 시작할 때 훅 |
+| Context7 | MCP 주소(로그인 없이 연결) | 없음 |
+| Playwright MCP | 플러그인(공식 마켓) | 켤 때 npx로 서버 |
+| GitHub MCP Server | 플러그인(공식 마켓) | 없음. 토큰을 넣기 전에는 연결 실패로 보여요 |
+| code-review | 플러그인(공식 마켓) | 없음 |
+| security-guidance | 플러그인(공식 마켓) | 파일을 고칠 때, 답이 끝날 때, 커밋할 때 훅. AI 검토는 사용량이 들고 Python 3.10 이상이 필요해요 |
+| Anthropic Skills | 플러그인 2개(anthropics/skills) | 스킬 16개의 짧은 설명이 대화마다 실려요 |
+| ccusage | 설치 안 함 | 쓸 때 `npx ccusage@latest` |
+
+- **설치 뒤 직접 할 것:** code-review는 [GitHub CLI](https://cli.github.com)에서 `gh auth login`, GitHub MCP는 [토큰](https://github.com/settings/personal-access-tokens/new)을 만들어 환경 변수 `GITHUB_PERSONAL_ACCESS_TOKEN`에 넣기. setup은 토큰을 묻거나 저장하지 않아요.
+- **필요한 것:** Claude Code 2.1.144 이상, Node.js 18 이상, git
+- **다른 에이전트:** Claude Code용이에요. Codex 등은 도구마다 `get_tool`로 설치 명령을 확인하세요.
+- **업데이트:** 도구를 복사해 두지 않고 `claude plugin …` 명령으로 원래 마켓에서 받아요. 두 마켓 모두 Claude Code가 기본으로 자동 업데이트해요.
+- **기록:** 무엇을 설치했는지는 `~/.claude/team-ai-toolkit-setup.json`에 이름만 남겨요. `--remove`가 이 목록을 봐요.
+- **기본 스택을 바꿀 때:** 툴킷 `data.json`의 `guide.base`와 `lib/setup.mjs`의 `BASE`를 함께 고쳐요. 다르면 `npm test`가 실패로 알려 줘요.
+
+플러그인 하나가 다른 플러그인을 불러오게 묶는 방법(`dependencies`)도 해 봤어요. 마켓 두 개를 먼저 등록해야 하고, 하나라도 빠지면 묶음이 켜지지 않아서 쓰지 않았어요.
+
+**시험:** Actions → 기본 도구 설치 시험 → Run workflow. 빈 컴퓨터에서 처음 설치, 다시 실행, 일부가 이미 있을 때, 하나가 실패할 때, 되돌리기를 돌려 봐요. 예약은 없어요.
+
 ## 화면 점검 스킬 (screen-check)
 
 에이전트가 화면을 만든 뒤 빈 화면, 오류, 인터넷 끊김, 글자 대비처럼 자주 빠지는 것을 스스로 확인하고 고치게 하는 스킬이에요. 점검표는 툴킷 용어 사전의 "화면 상태"와 "화면 디테일 다듬기"를 그대로 읽어요. 그래서 고칠 곳은 `terms.json` 한 곳이에요.
@@ -190,7 +228,9 @@ npm run eval
 ## 폴더 구조
 
 ```
+cli.mjs                 시작점. setup이면 설치, 아니면 MCP 서버
 server.mjs              MCP 서버(stdio). 기능 3개
+lib/setup.mjs           팀 기본 도구 한 번에 설치하기와 되돌리기
 lib/data.mjs            데이터 읽기 (toolkit.weissflow.dev 최신 파일 → 못 읽으면 설치된 data/)
 lib/topics.mjs          주제 목록과 에이전트 이름 맞추기
 lib/search.mjs          한국어·영어 검색(단어 + 두 글자 조각, 드문 말에 가중치)
@@ -198,6 +238,7 @@ data/                   오프라인용 기본 데이터와 UI Pattern Atlas 라
 skills/screen-check/    화면 점검 스킬과 점검표·글자 대비를 보는 check.mjs
 scripts/sync-data.mjs   툴킷 페이지에서 오프라인용 기본 데이터(data/) 맞추기
 scripts/smoke-test.mjs  서버를 띄워 기능을 실제로 불러 보는 시험
+scripts/setup-check.mjs 버려도 되는 컴퓨터에서 setup을 끝까지 돌려 보는 시험
 scripts/eval.mjs        저장해 둔 질문(eval-questions.json)으로 답을 확인하는 시험
 ```
 

@@ -79,7 +79,7 @@ if (part("clean")) {
   check(`시작 훅이 돎 ${JSON.stringify(s.hooks)}`, s.hooks.length > 0 && s.hooks.every((h) => h.exit === 0));
   // Playwright는 처음 켤 때 npx가 내려받느라 30초를 넘기기도 해서 한 번 더 봐요
   let m = P.sh("claude mcp list").out;
-  if (/playwright.*timed out/.test(m)) { console.log("  (Playwright 첫 연결은 시간 초과, 다시 확인)"); m = P.sh("claude mcp list").out; }
+  if (/playwright.*timed out/.test(m)) { console.log("  (Playwright가 30초 안에 연결되지 않아 2분까지 기다려 봐요)"); m = P.sh("claude mcp list", { env: { MCP_TIMEOUT: "120000" } }).out; }
   console.log(m.replace(/^/gm, "    | "));
   check("Context7이 로그인 없이 연결", /context7.*(✓|✔|√) Connected/.test(m));
   check("Playwright 연결", /playwright.*(✓|✔|√) Connected/.test(m));
