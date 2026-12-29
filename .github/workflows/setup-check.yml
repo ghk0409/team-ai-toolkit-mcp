@@ -1,0 +1,42 @@
+# `setup` 명령(팀 기본 도구 한 번에 설치)을 빈 컴퓨터에서 끝까지 돌려 봐요. 손으로 누를 때만 돌고, 예약은 없어요.
+# 남이 만든 플러그인을 설치하는 곳이라 권한과 시크릿을 하나도 주지 않아요.
+name: 기본 도구 설치 시험
+
+on:
+  workflow_dispatch:
+    inputs:
+      published:
+        description: "공개된 npx 명령으로 시험 (끄면 이 브랜치의 코드로)"
+        type: boolean
+        default: false
+  push:
+    branches: [topic-shelf]
+
+permissions: {}
+
+jobs:
+  check:
+    name: ${{ matrix.os }} · ${{ matrix.part }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        part: [clean, some, fail]
+        exclude:
+          - { os: windows-latest, part: fail } # 일부러 실패시키는 방법이 bash용이에요
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm install -g @anthropic-ai/claude-code
+      - name: 끝까지 돌려 보기
+        env:
+          SETUP_CMD: ${{ inputs.published && 'npx -y github:ghk0409/team-ai-toolkit-mcp setup' || '' }}
+          PYTHONUTF8: "1"
+        run: node scripts/setup-check.mjs ${{ matrix.part }}

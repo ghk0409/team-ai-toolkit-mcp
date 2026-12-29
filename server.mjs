@@ -148,6 +148,7 @@ server.registerTool(
       const extra = [...roleIds].map((id) => I.BY[id]).filter((t) => t && supports(t, agent));
       let out = `팀 기본 스택 ${base.length}개${agent ? ` (${agent} 지원)` : ""}:\n\n` + base.map((t) => toolLine(I, t)).join("\n");
       if (extra.length) out += `\n\n${roleRow[0]} 역할 추가 도구:\n\n` + extra.map((t) => toolLine(I, t)).join("\n");
+      if (supports({ ag: ["Claude Code"] }, agent)) out += "\n\n한 번에 설치(Claude Code): `npx -y github:ghk0409/team-ai-toolkit-mcp setup`\n설치할 것을 먼저 보여 주고 물어봐요. 사용자가 터미널에서 직접 실행하게 하세요.";
       out += "\n\n언제 쓰는지·주의·명령 전체는 get_tool로 볼 수 있어요." + roleNote + agentNote;
       return { content: [{ type: "text", text: out + tail(I) }] };
     }
