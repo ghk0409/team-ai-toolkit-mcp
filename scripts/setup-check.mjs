@@ -77,7 +77,9 @@ if (part("clean")) {
   const c = Object.fromEntries(["superpowers", "code-review", "document-skills", "example-skills"].map((p) => [p, cnt(p)]));
   check(`스킬·명령이 보임 ${JSON.stringify(c)}`, Object.values(c).every(Boolean));
   check(`시작 훅이 돎 ${JSON.stringify(s.hooks)}`, s.hooks.length > 0 && s.hooks.every((h) => h.exit === 0));
-  const m = P.sh("claude mcp list").out;
+  // Playwright는 처음 켤 때 npx가 내려받느라 30초를 넘기기도 해서 한 번 더 봐요
+  let m = P.sh("claude mcp list").out;
+  if (/playwright.*timed out/.test(m)) { console.log("  (Playwright 첫 연결은 시간 초과, 다시 확인)"); m = P.sh("claude mcp list").out; }
   console.log(m.replace(/^/gm, "    | "));
   check("Context7이 로그인 없이 연결", /context7.*(✓|✔|√) Connected/.test(m));
   check("Playwright 연결", /playwright.*(✓|✔|√) Connected/.test(m));
