@@ -55,6 +55,11 @@ const tail = (I) => (I.D.warning ? `\n\n참고: ${I.D.warning}` : "");
 const SEC = { ok: "의심스러운 점 없음", warn: "확인할 점 있음", none: "점검 안 함" };
 const secLine = (s) => `보안 점검: ${SEC[s.r]}${s.d ? ` (${s.d})` : ""}${s.t ? `. ${s.t}` : ""}`;
 
+// Result of really installing the tool on a clean machine. Not a status of the reader's computer.
+const INS = { ok: "설치 확인됨", login: "설치됨, 쓰려면 로그인이나 키 필요", fail: "설치 안 됨" };
+const insLine = (s) => s.r === "skip" ? `설치 시험: ${s.t}` : `설치 시험: ${INS[s.r]} (${s.d}, 새 리눅스 컴퓨터에서. 지금 이 컴퓨터의 상태가 아니에요). ${s.t || ""}`.trim();
+const TRIED = { login: " [로그인 필요]", fail: " [설치 안 됨]" };
+
 // One line per tool, short enough to list a whole topic. The agent, not letter matching, picks what fits.
 const TIER_SHORT = { pick: "추천", use: "상황별", watch: "지켜보기" };
 // "when to use" alone tells what the tool is for; the first sentence is enough to choose by.
@@ -201,10 +206,11 @@ server.registerTool(
     if (t.w) L.push(`언제 쓰나: ${t.w}`);
     if (t.c) L.push(`주의: ${t.c}`);
     if (SEC[t.sec?.r]) L.push(`${secLine(t.sec)}${t.sec.r === "none" ? "" : ". 공개된 코드를 훑어본 결과예요. 안전을 보장하지는 않아요."}`);
+    if (t.ins && (INS[t.ins.r] || t.ins.r === "skip")) L.push(insLine(t.ins));
     if (t.mn) L.push(`관리 상태: ${t.mn}`);
     if (t.i?.length) {
       L.push("", "설치:");
-      for (const x of t.i) L.push(`- ${x.l}: ${code(x.c)}${RISKY.test(x.c) ? "\n  (스크립트를 바로 실행하는 명령이에요. 공식 주소인지, 내용이 무엇인지 먼저 확인하세요)" : ""}`);
+      for (const x of t.i) L.push(`- ${x.l}${TRIED[x.v] || ""}: ${code(x.c)}${RISKY.test(x.c) ? "\n  (스크립트를 바로 실행하는 명령이에요. 공식 주소인지, 내용이 무엇인지 먼저 확인하세요)" : ""}`);
     }
     if (t.us?.length) {
       L.push("", "사용:");
@@ -213,7 +219,7 @@ server.registerTool(
     if (t.nt) L.push("", `메모: ${t.nt.trim()}`);
     const alts = (t.alt || []).filter((id) => I.BY[id]).map((id) => `${I.BY[id].n}(${id})`);
     if (alts.length) L.push(`대안: ${alts.join(", ")}`);
-    if (t.src) L.push(`명령 출처: ${t.src}${t.ck ? ` (${t.ck}에 맞춰 봄, 실행은 안 해 봄)` : ""}`);
+    if (t.src) L.push(`명령 출처: ${t.src}${t.ck ? ` (${t.ck}에 맞춰 봄${INS[t.ins?.r] ? "" : ", 실행은 안 해 봄"})` : ""}`);
     return { content: [{ type: "text", text: L.join("\n") + tail(I) }] };
   }
 );

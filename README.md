@@ -205,4 +205,5 @@ scripts/eval.mjs        저장해 둔 질문(eval-questions.json)으로 답을 �
 
 - 패턴 데이터(`data/atlas.json`)는 [UI Pattern Atlas](https://github.com/ydj515/ui-pattern-atlas)(MIT, © 2026 ydj515)의 2026-12-20 커밋 `6aa8849`에서 이름·설명·분류를 옮긴 것이에요. 라이선스 전문은 `data/ATLAS-LICENSE`에 있어요. `search_terms` 결과에도 출처를 표시해요. UI Pattern Atlas는 자체 MCP도 제공하니, 패턴 코드까지 필요하면 함께 쓰면 좋아요.
 - 도구 정보의 설치·사용 명령은 각 도구의 공식 README·문서에서 옮겼고, `get_tool` 결과에 명령 출처 주소가 함께 나와요.
+- `get_tool`의 "설치 시험"은 팀 추천 도구를 새 리눅스 컴퓨터에 설치해 본 결과와 날짜예요. 지금 쓰는 컴퓨터에 깔려 있는지를 알려 주는 게 아니에요.
 - 스크립트를 바로 실행하는 설치 명령(`curl ... | bash` 등)에는 결과에 확인 안내가 붙어요.
