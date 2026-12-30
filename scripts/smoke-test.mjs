@@ -18,6 +18,7 @@ const calls = process.argv[2]
       ["recommend_tools", { topic: "dev.qa" }],
       ["recommend_tools", { topic: "growth.video/edit, ai.cost", agent: "codex-cli" }],
       ["get_tool", { tool: "context7", agent: "Codex" }],
+      ["get_tool", { tool: "ecc" }],
       ["search_terms", { query: "아래에서 올라오는 창" }],
       ["search_terms", { group: "화면 상태" }],
       ["search_terms", { group: "화면 점검" }],
@@ -42,6 +43,16 @@ for (const [url, expected] of [["https://127.0.0.1:9", true], ["off", false]]) {
   const said = (r.content?.[0]?.text || "").includes("예비 데이터로 답했어요");
   if (said !== expected) fail++;
   console.log(`\n예비 데이터 안내 (TOOLKIT_DATA_URL=${url}): ${said ? "있음" : "없음"}${said === expected ? "" : " ← 예상과 달라요"}`);
+}
+// Heavy plugins carry their always-on token cost in lists and in detail.
+{
+  const c = new Client({ name: "smoke-test", version: "0" });
+  await c.connect(new StdioClientTransport({ command: process.execPath, args: [server], env: { ...process.env, TOOLKIT_DATA_URL: "off" } }));
+  const one = (await c.callTool({ name: "get_tool", arguments: { tool: "ecc" } })).content[0].text, list = (await c.callTool({ name: "recommend_tools", arguments: { topic: "dev.flow" } })).content[0].text;
+  await c.close();
+  const ok = /켜 두면 대화마다 드는 토큰: 약 [\d,]+/.test(one) && /- ecc \[[^\]]*상시 [\d,]+토큰\]/.test(list);
+  if (!ok) fail++;
+  console.log(`\n켜 두면 드는 토큰 표시: ${ok ? "있음" : "없음 ← 예상과 달라요"}`);
 }
 // setup must install exactly the base stack shown on the page.
 const base = JSON.parse(readFileSync(new URL("../data/data.json", import.meta.url), "utf8")).guide.base;

@@ -23,6 +23,7 @@ async function ix() {
   if (IX) return IX;
   const D = await loadData();
   const { data, terms, atlas } = D;
+  TOK = D.tokens;
   const meta = terms.meta;
   const catL = Object.fromEntries(meta.cats.map((c) => [c.id, c.l]));
   const layL = Object.fromEntries(meta.layers.map((l) => [l.id, l.l]));
@@ -71,7 +72,18 @@ const marks = (t) => [
   (t.sec?.r === "warn" || SAFETY.test(t.c || "")) && "보안 확인",
   (!t.li || LICENCE.test(t.li) || /라이선스|비상업/.test(t.c || "")) && "라이선스 확인",
 ].filter(Boolean).map((m) => `·${m}`).join("");
-const shelfLine = (t) => `- ${t.id} [${TIER_SHORT[t.tier] || t.tier}${marks(t)}] ${when(t)}`;
+// Tokens a plugin or skill adds to every conversation (tokens.json, measured monthly). Only heavy ones show in lists.
+let TOK = { tools: {} };
+const HEAVY = 2000; // Claude Code gives skill descriptions about 1% of a 200K window
+const num = (n) => n.toLocaleString("en-US");
+const heavy = (t) => { const k = TOK.tools[t.id]; return k && k.n >= HEAVY ? `·상시 ${k.p === "max" ? "최대 " : ""}${num(k.n)}토큰` : ""; };
+const tokLine = (t) => {
+  const k = TOK.tools[t.id];
+  if (!k) return ["plugin", "skill", "mcp"].includes(t.k) ? "켜 두면 드는 토큰: 안 쟀어요" : "";
+  const has = [k.s && `스킬 ${k.s}개`, k.a && `에이전트 ${k.a}개`].filter(Boolean).join(", "), out = [k.h && "훅", k.m && "MCP 서버"].filter(Boolean).join("·");
+  return `켜 두면 대화마다 드는 토큰: 약 ${num(k.n)} (${k.w}${has ? `, ${has}` : ""}, ${k.d || TOK.date} 추정)${out ? `. ${out} 몫은 빠진 값이에요` : ""}${k.x ? `. ${k.x}` : ""}`;
+};
+const shelfLine = (t) => `- ${t.id} [${TIER_SHORT[t.tier] || t.tier}${marks(t)}${heavy(t)}] ${when(t)}`;
 const TIER_ORDER = { pick: 0, use: 1, watch: 2 };
 
 function shelf(I, tp, agent) {
@@ -137,7 +149,7 @@ server.registerTool(
       const bad = asked.filter((_, i) => !found[i]);
       const badNote = bad.length ? `\n\n없는 주제: ${bad.join(", ")}${got.length ? "" : `\n있는 주제: ${I.topics.map(topicIndexLine).join(" | ")}`}` : "";
       const body = got.map((t) => shelf(I, t, agent)).join("\n\n");
-      const foot = got.length ? "\n\n꼭 맞는 게 없으면 추천하지 마세요. 설치 명령과 '확인' 표시의 이유는 get_tool. 표시가 있으면 추천할 때 같이 알려 주세요." : "";
+      const foot = got.length ? "\n\n꼭 맞는 게 없으면 추천하지 마세요. 설치 명령과 '확인' 표시의 이유는 get_tool. 표시('상시'는 켜 두기만 해도 대화마다 드는 토큰)가 있으면 추천할 때 같이 알려 주세요." : "";
       return { content: [{ type: "text", text: (body + badNote + foot).trim() + agentNote + tail(I) }] };
     }
     const roleRow = role ? (I.g.roles || []).find((r) => norm(r[0]).includes(norm(role).trim()) || norm(role).includes(norm(r[0]))) : null;
@@ -208,6 +220,7 @@ server.registerTool(
     if (t.c) L.push(`주의: ${t.c}`);
     if (SEC[t.sec?.r]) L.push(`${secLine(t.sec)}${t.sec.r === "none" ? "" : ". 공개된 코드를 훑어본 결과예요. 안전을 보장하지는 않아요."}`);
     if (t.ins && (INS[t.ins.r] || t.ins.r === "skip")) L.push(insLine(t.ins));
+    if (tokLine(t)) L.push(tokLine(t));
     if (t.mn) L.push(`관리 상태: ${t.mn}`);
     if (t.i?.length) {
       L.push("", "설치:");

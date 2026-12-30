@@ -7,7 +7,7 @@
 
 | 기능 | 하는 일 | 이렇게 물어보면 써요 |
 |---|---|---|
-| `recommend_tools` | 팀이 고른 도구를 주제별로 보여 줘요. 에이전트가 주제 26개 중에서 직접 골라(`topic`) 그 목록에서 맞는 것만 추천해요. 맞는 게 없으면 없다고 해요. 보안이나 라이선스를 살펴봐야 하는 도구에는 `보안 확인`, `라이선스 확인` 표시가 붙고, 이유는 `get_tool`에 나와요. 아무것도 안 넣으면 팀 기본 스택(+역할별 추가 도구)을 보여 줘요 | "AI가 오래된 API로 코드를 짜는데 뭘 깔면 돼?" |
+| `recommend_tools` | 팀이 고른 도구를 주제별로 보여 줘요. 켜 두기만 해도 대화마다 2,000토큰이 넘게 드는 도구에는 그 숫자가 붙어요. 에이전트가 주제 26개 중에서 직접 골라(`topic`) 그 목록에서 맞는 것만 추천해요. 맞는 게 없으면 없다고 해요. 보안이나 라이선스를 살펴봐야 하는 도구에는 `보안 확인`, `라이선스 확인` 표시가 붙고, 이유는 `get_tool`에 나와요. 아무것도 안 넣으면 팀 기본 스택(+역할별 추가 도구)을 보여 줘요 | "AI가 오래된 API로 코드를 짜는데 뭘 깔면 돼?" |
 | `get_tool` | 도구 하나의 설치 명령 전체, 사용 명령, 지원 에이전트, 필요한 것, 링크, 라이선스를 줘요 | "context7 Codex에 설치하는 법 알려 줘" |
 | `search_terms` | 디자인·모션·개발 안전 용어(바로 쓰는 요청 문장 포함)와 UI Pattern Atlas 패턴 630개를 찾아 줘요. `group`을 주면 점검표를 통째로 줘요(예: 화면 점검, 개발 안전 용어) | "아래에서 올라오는 창을 뭐라고 불러?" |
 
@@ -179,6 +179,7 @@ npx skills add ghk0409/team-ai-toolkit-mcp --skill screen-check -a codex -g
 | `data.json` | 도구, 팀 기본 스택, 상황별 추천, 게시물 목록 | https://toolkit.weissflow.dev/data.json |
 | `atlas.json` | UI Pattern Atlas 패턴 630개 | https://toolkit.weissflow.dev/atlas.json |
 | `terms.json` | 툴킷 용어 사전 | https://toolkit.weissflow.dev/terms.json |
+| `tokens.json` | 플러그인·스킬을 켜 두면 대화마다 드는 토큰 (매달 자동으로 다시 재요) | https://toolkit.weissflow.dev/tokens.json |
 
 **게시물을 추가할 때는 team-ai-toolkit만 갱신하면 돼요.** 도구는 `data.json`, 용어는 `terms.json`을 고쳐 올리면 돼요. 페이지 배포가 끝나면(보통 1~2분) MCP도 다음 대화부터 같은 내용을 보여 줘요. 다시 설치할 필요도 없어요.
 
@@ -192,12 +193,12 @@ GitHub Actions가 매일 새벽 4시쯤(한국 시간) 툴킷 페이지의 데�
 
 ```bash
 npm install
-npm run sync      # toolkit.weissflow.dev에서 data.json, atlas.json, terms.json을 받아 data/에 덮어써요
+npm run sync      # toolkit.weissflow.dev에서 data.json, atlas.json, terms.json, tokens.json을 받아 data/에 덮어써요
 npm test          # 서버를 띄워 세 기능을 실제로 불러 보고, 저장해 둔 질문으로 확인해요
 git add data && git commit -m "기본 데이터 맞추기" && git push
 ```
 
-- 세 파일을 모두 받아 형식을 확인한 뒤에만 덮어써요. 하나라도 이상하면 아무것도 바꾸지 않아요.
+- 네 파일을 모두 받아 형식을 확인한 뒤에만 덮어써요. 하나라도 이상하면 아무것도 바꾸지 않아요.
 - 내려받은 team-ai-toolkit 폴더에서 복사하려면 `npm run sync -- /폴더/경로`.
 
 ### 정답률 확인하기
@@ -224,8 +225,8 @@ npm run eval
 ### 읽는 곳 바꾸기
 
 - 인터넷 없이 설치된 데이터만 쓰려면: `-e TOOLKIT_DATA_URL=off`
-- 다른 곳에서 읽으려면 그 주소를 줘요(세 파일이 그 주소 바로 아래 있어야 해요): `-e TOOLKIT_DATA_URL=https://다른-주소`
-- 내 컴퓨터 폴더의 데이터를 쓰려면: `-e TOOLKIT_DATA_DIR=/폴더/경로` (그 폴더에 위 세 파일이 있어야 해요)
+- 다른 곳에서 읽으려면 그 주소를 줘요(네 파일이 그 주소 바로 아래 있어야 해요): `-e TOOLKIT_DATA_URL=https://다른-주소`
+- 내 컴퓨터 폴더의 데이터를 쓰려면: `-e TOOLKIT_DATA_DIR=/폴더/경로` (그 폴더에 위 네 파일이 있어야 해요. `tokens.json`은 없어도 돼요)
 
 ## 폴더 구조
 
