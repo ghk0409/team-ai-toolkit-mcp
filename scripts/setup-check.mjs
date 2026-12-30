@@ -15,7 +15,7 @@ const win = process.platform === "win32", mac = process.platform === "darwin", s
 const ROOT = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), "setup-check-"));
 const ADD = BASE.flatMap((t) => t.add || []), ALL = ADD.filter((id) => !SERVERS[id]); // ALL: 플러그인
 const CANARY = "ghp_setupcheckcanary0123456789";
-const parts = process.argv.slice(2).filter((a) => a !== "--here"), part = (n) => !parts.length || parts.includes(n); // clean, some, fail
+const parts = process.argv.slice(2).filter((a) => a !== "--here"), part = (n) => !parts.length || parts.includes(n); // clean, some, fail, old
 let fail = 0;
 const check = (name, ok, more) => { if (!ok) fail++; console.log(`${ok ? "  ok  " : "  실패"} ${name}${ok || more === undefined ? "" : `\n        ${typeof more === "string" ? more : JSON.stringify(more)}`}`); };
 
@@ -70,12 +70,14 @@ if (part("clean")) {
   const t0 = Date.now(), r = P.setup("--yes");
   console.log(r.out.replace(/^/gm, "    | "));
   check(`설치 (${Math.round((Date.now() - t0) / 1000)}초)`, r.rc === 0, r.rc);
-  check("플러그인 7개가 모두 켜짐", same(ids(P), ALL) && P.list().every((p) => p.enabled && !p.errors?.length), P.list());
+  check(`플러그인 ${ALL.length}개가 모두 켜짐`, same(ids(P), ALL) && P.list().every((p) => p.enabled && !p.errors?.length), P.list());
   const s = P.session();
-  check("새 대화가 플러그인 7개를 읽어 들임", s.opened && !s.errors.length && ALL.every((id) => s.plugins.some((x) => x === id || x === id.split("@")[0])), s);
+  check(`새 대화가 플러그인 ${ALL.length}개를 읽어 들임`, s.opened && !s.errors.length && ALL.every((id) => s.plugins.some((x) => x === id || x === id.split("@")[0])), s);
   const cnt = (p) => new Set([...s.skills, ...s.commands].filter((x) => String(x).startsWith(p + ":"))).size;
-  const c = Object.fromEntries(["superpowers", "code-review", "document-skills", "example-skills"].map((p) => [p, cnt(p)]));
+  const c = Object.fromEntries(["superpowers", "code-review", "document-skills"].map((p) => [p, cnt(p)]));
   check(`스킬·명령이 보임 ${JSON.stringify(c)}`, Object.values(c).every(Boolean));
+  const tok = Object.fromEntries(ALL.map((id) => [id.split("@")[0], +(/Always-on:\s+[~<]*\s*([\d,]+)/.exec(P.sh(`claude plugin details ${id}`).out)?.[1] ?? "NaN").replace(/,/g, "")]));
+  check(`켜 두면 드는 토큰 합계 ${Object.values(tok).reduce((a, b) => a + b, 0)} ${JSON.stringify(tok)}`, Object.values(tok).every(Number.isFinite));
   check(`시작 훅이 돎 ${JSON.stringify(s.hooks)}`, s.hooks.length > 0 && s.hooks.every((h) => h.exit === 0));
   // Playwright는 처음 켤 때 npx가 내려받느라 30초를 넘기기도 해서 한 번 더 봐요
   let m = P.sh("claude mcp list").out;
@@ -118,10 +120,25 @@ if (part("some")) {
   const r = P.setup("--yes");
   console.log(r.out.replace(/^/gm, "    | "));
   const now = P.list(), added = now.filter((p) => !was.some((w) => w.id === p.id)).map((p) => p.id);
-  check("없던 것만 더함", r.rc === 0 && same(added, ["playwright", "github", "security-guidance"].map((x) => `${x}@claude-plugins-official`).concat("example-skills@anthropic-agent-skills")), added);
+  check("없던 것만 더함", r.rc === 0 && same(added, ["playwright", "github", "security-guidance"].map((x) => `${x}@claude-plugins-official`)), added);
   check("있던 것은 그대로 (꺼 둔 것도)", was.every((w) => { const p = now.find((q) => q.id === w.id); return p && p.enabled === w.enabled && p.version === w.version && p.installedAt === w.installedAt; }) && P.sh("claude mcp get my-docs").out === mcp, now);
   const x = P.setup("--remove --yes");
   check("되돌리면 처음 상태", x.rc === 0 && same(ids(P), was.map((w) => w.id)) && P.sh("claude plugin marketplace list").out.includes("anthropic-agent-skills") && P.sh("claude mcp get my-docs").out === mcp, x.out);
+}
+
+if (part("old")) {
+  console.log("\n7. 예제 묶음이 기본이던 때의 명령으로 깐 컴퓨터");
+  const OLD = "npx -y github:ghk0409/team-ai-toolkit-mcp#3214293eca883e1c419c1fb4834964684d8ba89c setup --yes", EX = "example-skills@anthropic-agent-skills";
+  const P = place("old"), o = P.sh(OLD);
+  check("예전 명령으로 설치", o.rc === 0 && same(ids(P), [...ALL, EX]), o.out);
+  const was = P.list(), set = hash(P.settings()), r = P.setup("--yes");
+  console.log(r.out.replace(/^/gm, "    | "));
+  check("다시 실행해도 아무것도 안 바뀌고, 빼는 법을 알려 줌", r.rc === 0 && hash(P.settings()) === set && same(ids(P), was.map((p) => p.id)) && r.out.includes("설치할 것이 없어요") && r.out.includes(`claude plugin uninstall ${EX}`), r.out);
+  const u = P.sh(`claude plugin uninstall ${EX}`), r2 = P.setup("--yes");
+  check("알려 준 한 줄로 예제 묶음만 빠지고, 안내도 사라짐", u.rc === 0 && same(ids(P), ALL) && r2.rc === 0 && same(ids(P), ALL) && !r2.out.includes("example-skills"), u.out + r2.out);
+  const Q = place("old-remove"), q = Q.sh(OLD), x = Q.setup("--remove --yes");
+  console.log(x.out.replace(/^/gm, "    | "));
+  check("새 --remove가 예제 묶음까지 모두 지움", q.rc === 0 && x.rc === 0 && !Q.list().length && !Object.keys(Q.servers()).length && !Q.settings().includes("anthropic-agent-skills") && !fs.existsSync(path.join(Q.home, ".claude/team-ai-toolkit-setup.json")), x.out);
 }
 
 if (part("fail") && !win) {

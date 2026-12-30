@@ -123,10 +123,11 @@ npx -y github:ghk0409/team-ai-toolkit-mcp setup
 | GitHub MCP Server | 플러그인(공식 마켓) | 없음. 토큰을 넣기 전에는 연결 실패로 보여요 |
 | code-review | 플러그인(공식 마켓) | 없음 |
 | security-guidance | 플러그인(공식 마켓) | 파일을 고칠 때, 답이 끝날 때, 커밋할 때 훅. AI 검토는 사용량이 들고 Python 3.10 이상이 필요해요 |
-| Anthropic Skills | 플러그인 2개(anthropics/skills) | 스킬 16개의 짧은 설명이 대화마다 실려요 |
+| Anthropic Skills | 플러그인 1개(anthropics/skills의 문서 스킬) | 스킬 4개의 짧은 설명이 대화마다 실려요 |
 | ccusage | 설치 안 함 | 쓸 때 `npx ccusage@latest` |
 
 - **설치 뒤 직접 할 것:** code-review는 [GitHub CLI](https://cli.github.com)에서 `gh auth login`, GitHub MCP는 [토큰](https://github.com/settings/personal-access-tokens/new)을 만들어 환경 변수 `GITHUB_PERSONAL_ACCESS_TOKEN`에 넣기. setup은 토큰을 묻거나 저장하지 않아요.
+- **예제 묶음(example-skills)은 2026-12-30에 뺐어요:** 대화마다 1,000토큰쯤 들어서예요. skill-creator 같은 예제 스킬이 필요하면 `claude plugin install example-skills@anthropic-agent-skills`로 따로 깔아요. 예전에 이 명령으로 깔았다면 다시 실행해도 그대로 남아 있고, `claude plugin uninstall example-skills@anthropic-agent-skills`로 뺄 수 있어요. `--remove`는 이것도 함께 지워요.
 - **필요한 것:** Claude Code 2.1.144 이상, Node.js 18 이상, git
 - **다른 에이전트:** Claude Code용이에요. Codex 등은 도구마다 `get_tool`로 설치 명령을 확인하세요.
 - **업데이트:** 도구를 복사해 두지 않고 `claude plugin …` 명령으로 원래 마켓에서 받아요. 두 마켓 모두 Claude Code가 기본으로 자동 업데이트해요.
@@ -135,7 +136,7 @@ npx -y github:ghk0409/team-ai-toolkit-mcp setup
 
 플러그인 하나가 다른 플러그인을 불러오게 묶는 방법(`dependencies`)도 해 봤어요. 마켓 두 개를 먼저 등록해야 하고, 하나라도 빠지면 묶음이 켜지지 않아서 쓰지 않았어요.
 
-**시험:** Actions → 기본 도구 설치 시험 → Run workflow. 빈 컴퓨터에서 처음 설치, 다시 실행, 일부가 이미 있을 때, 하나가 실패할 때, 되돌리기를 돌려 봐요. 예약은 없어요.
+**시험:** Actions → 기본 도구 설치 시험 → Run workflow. 빈 컴퓨터에서 처음 설치, 다시 실행, 일부가 이미 있을 때, 하나가 실패할 때, 예전 버전으로 깔았을 때, 되돌리기를 돌려 봐요. 예약은 없어요.
 
 2026-12-29 결과(Claude Code 2.1.358): Linux와 Mac은 위 명령으로 모두 통과했어요. Windows는 설치와 되돌리기까지 됐지만, Playwright의 첫 연결이 30초를 넘겼고 security-guidance의 시작 훅이 오류로 끝난 적이 있어요. GitHub 토큰이나 로그인을 넣은 뒤의 기능은 보지 못했어요.
 

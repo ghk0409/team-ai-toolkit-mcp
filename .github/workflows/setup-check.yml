@@ -28,7 +28,7 @@ jobs:
       fail-fast: false
       matrix:
         os: ${{ fromJSON(inputs.os == 'all' && '["ubuntu-latest","macos-latest","windows-latest"]' || format('["{0}"]', inputs.os)) }}
-        part: [clean, some, fail]
+        part: [clean, some, fail, old]
         exclude:
           - { os: windows-latest, part: fail } # 일부러 실패시키는 방법이 bash용이에요
     steps:
