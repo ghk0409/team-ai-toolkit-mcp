@@ -3,7 +3,7 @@
 // The server reads the page's site directly at start-up; ./data is only used when that can't be reached.
 //
 // Usage:
-//   npm run sync                      download data.json, atlas.json, terms.json, tokens.json from https://toolkit.weissflow.dev
+//   npm run sync                      download data.json, atlas.json, terms.json, tokens.json, reviews.json from https://toolkit.weissflow.dev
 //   npm run sync -- <folder>          copy them from a local clone of team-ai-toolkit instead
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -17,6 +17,7 @@ const FILES = {
   "atlas.json": (d) => Array.isArray(d?.items) && Array.isArray(d?.cats),
   "terms.json": (d) => Array.isArray(d?.terms) && Array.isArray(d?.meta?.cats),
   "tokens.json": (d) => !!d?.date && Object.keys(d?.tools || {}).length > 0,
+  "reviews.json": (d) => Array.isArray(d?.reviews),
 };
 const out = join(dirname(fileURLToPath(import.meta.url)), "..", "data");
 const folder = process.argv[2];

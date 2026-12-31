@@ -181,6 +181,7 @@ npx skills add ghk0409/team-ai-toolkit-mcp --skill screen-check -a codex -g
 | `atlas.json` | UI Pattern Atlas 패턴 630개 | https://toolkit.weissflow.dev/atlas.json |
 | `terms.json` | 툴킷 용어 사전 | https://toolkit.weissflow.dev/terms.json |
 | `tokens.json` | 플러그인·스킬을 켜 두면 대화마다 드는 토큰 (매달 자동으로 다시 재요) | https://toolkit.weissflow.dev/tokens.json |
+| `reviews.json` | 팀원이 남긴 한 줄 후기 (사이트 관리자가 확인한 것만) | https://toolkit.weissflow.dev/reviews.json |
 
 **게시물을 추가할 때는 team-ai-toolkit만 갱신하면 돼요.** 도구는 `data.json`, 용어는 `terms.json`을 고쳐 올리면 돼요. 페이지 배포가 끝나면(보통 1~2분) MCP도 다음 대화부터 같은 내용을 보여 줘요. 다시 설치할 필요도 없어요.
 
@@ -194,7 +195,7 @@ GitHub Actions가 매일 새벽 4시쯤(한국 시간) 툴킷 페이지의 데�
 
 ```bash
 npm install
-npm run sync      # toolkit.weissflow.dev에서 data.json, atlas.json, terms.json, tokens.json을 받아 data/에 덮어써요
+npm run sync      # toolkit.weissflow.dev에서 data.json, atlas.json, terms.json, tokens.json, reviews.json을 받아 data/에 덮어써요
 npm test          # 서버를 띄워 세 기능을 실제로 불러 보고, 저장해 둔 질문으로 확인해요
 git add data && git commit -m "기본 데이터 맞추기" && git push
 ```
@@ -227,7 +228,7 @@ npm run eval
 
 - 인터넷 없이 설치된 데이터만 쓰려면: `-e TOOLKIT_DATA_URL=off`
 - 다른 곳에서 읽으려면 그 주소를 줘요(네 파일이 그 주소 바로 아래 있어야 해요): `-e TOOLKIT_DATA_URL=https://다른-주소`
-- 내 컴퓨터 폴더의 데이터를 쓰려면: `-e TOOLKIT_DATA_DIR=/폴더/경로` (그 폴더에 위 네 파일이 있어야 해요. `tokens.json`은 없어도 돼요)
+- 내 컴퓨터 폴더의 데이터를 쓰려면: `-e TOOLKIT_DATA_DIR=/폴더/경로` (그 폴더에 위 파일이 있어야 해요. `tokens.json`과 `reviews.json`은 없어도 돼요)
 
 ## 폴더 구조
 

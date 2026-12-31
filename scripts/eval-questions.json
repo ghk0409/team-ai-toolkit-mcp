@@ -877,6 +877,192 @@
     "magnitude",
     "basalt"
    ]
+  },
+  {
+   "id": "z01",
+   "set": "apps",
+   "q": "우리 회사 문서로 답하는 챗봇 만들어 줘",
+   "ok": [
+    "dify",
+    "ragflow",
+    "anythingllm"
+   ]
+  },
+  {
+   "id": "z02",
+   "set": "apps",
+   "q": "매일 엑셀 받아서 슬랙에 보내는 일을 자동으로 돌리고 싶어",
+   "ok": [
+    "n8n",
+    "activepieces",
+    "n8nmcp"
+   ]
+  },
+  {
+   "id": "z03",
+   "set": "apps",
+   "q": "Zapier 말고 직접 설치해서 쓰는 거",
+   "ok": [
+    "n8n",
+    "activepieces"
+   ]
+  },
+  {
+   "id": "z04",
+   "set": "apps",
+   "q": "지라가 비싸서 이슈 관리 도구를 바꾸려고 해",
+   "ok": [
+    "plane",
+    "openproject"
+   ]
+  },
+  {
+   "id": "z05",
+   "set": "apps",
+   "q": "영업팀 고객 목록이랑 거래 단계 관리하는 프로그램",
+   "ok": [
+    "twenty"
+   ]
+  },
+  {
+   "id": "z06",
+   "set": "apps",
+   "q": "인스타랑 링크드인에 같은 글을 예약 발행",
+   "ok": [
+    "postiz"
+   ]
+  },
+  {
+   "id": "z07",
+   "set": "apps",
+   "q": "뉴스레터를 유료 구독으로 운영하려고",
+   "ok": [
+    "ghost",
+    "mautic"
+   ]
+  },
+  {
+   "id": "z08",
+   "set": "apps",
+   "q": "회의 중에 화이트보드처럼 같이 그릴 거",
+   "ok": [
+    "excalidraw"
+   ]
+  },
+  {
+   "id": "z09",
+   "set": "apps",
+   "q": "포스트맨 대신 쓸 API 테스트 툴",
+   "ok": [
+    "hoppscotch"
+   ]
+  },
+  {
+   "id": "z10",
+   "set": "apps",
+   "q": "유니티 게임 만드는데 AI가 씬을 직접 고치게 하고 싶어",
+   "ok": [
+    "unitymcp"
+   ]
+  },
+  {
+   "id": "z11",
+   "set": "apps",
+   "q": "움직이는 배경이랑 버튼 컴포넌트를 가져다 쓰고 싶어",
+   "ok": [
+    "magicui",
+    "reactbits",
+    "aceternity",
+    "beui",
+    "canvasui"
+   ]
+  },
+  {
+   "id": "z12",
+   "set": "apps",
+   "q": "다른 회사 홈페이지 메뉴 디자인을 참고하고 싶어",
+   "ok": [
+    "navbargallery",
+    "siteinspire",
+    "landbook",
+    "refero",
+    "recent",
+    "awwwards",
+    "landingfolio"
+   ]
+  },
+  {
+   "id": "z13",
+   "set": "apps",
+   "q": "돈 안 내고 회사에서 써도 되는 한글 폰트",
+   "ok": [
+    "fontpick",
+    "googlefonts"
+   ]
+  },
+  {
+   "id": "z14",
+   "set": "apps",
+   "q": "말로 하면 글자로 입력되는 프로그램",
+   "ok": [
+    "handy",
+    "openwhispr"
+   ]
+  },
+  {
+   "id": "z15",
+   "set": "apps",
+   "q": "블렌더로 3D 모델 만들게 시키고 싶어",
+   "ok": [
+    "blendermcp"
+   ]
+  },
+  {
+   "id": "z16",
+   "set": "apps",
+   "q": "회의 내용을 자동으로 요약해서 남기고 싶어",
+   "ok": [
+    "anarlog",
+    "whisperlivekit",
+    "openwhispr"
+   ]
+  },
+  {
+   "id": "z17",
+   "set": "apps",
+   "q": "피그마 대체할 오픈소스",
+   "ok": [
+    "penpot"
+   ]
+  },
+  {
+   "id": "z18",
+   "set": "apps",
+   "q": "인터넷 안 되는 곳에서 문서 보고 답하는 AI",
+   "ok": [
+    "anythingllm",
+    "surfsense",
+    "khoj"
+   ]
+  },
+  {
+   "id": "z19",
+   "set": "apps",
+   "q": "build a support chatbot on our docs",
+   "ok": [
+    "dify",
+    "ragflow",
+    "anythingllm",
+    "chatwoot"
+   ]
+  },
+  {
+   "id": "z20",
+   "set": "apps",
+   "q": "schedule posts to several social networks",
+   "ok": [
+    "postiz"
+   ]
   }
  ],
  "terms": [
